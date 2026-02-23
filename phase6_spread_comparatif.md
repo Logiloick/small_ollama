@@ -1,0 +1,249 @@
+# Phase 6 — Rapport comparatif : Multi-GPU avec OLLAMA_SCHED_SPREAD=true
+
+**Date** : 2026-02-23
+**Modèle** : granite4:small-h (19 Go, 32B-a9b MoE hybride Mamba-2)
+**Serveur** : 8× NVIDIA L40S (45 Go VRAM chacune, PCIe Gen4 x16, interconnexion PHB — pas de NVLink)
+**Ollama** : v0.16.3 avec OLLAMA_SCHED_SPREAD=true
+**Protocole** : 3 runs par point, médiane reportée. Résultats individuels par session.
+
+---
+
+## 1. Distribution VRAM — Vérification du spread
+
+Le spread est **confirmé fonctionnel** : le modèle est réellement distribué sur les GPU visibles, au lieu d'être concentré sur GPU 0.
+
+| Config | GPU 0 | GPU 1 | GPU 2 | GPU 3 | Total | Attendu (~20 Go / N GPU) |
+|---|---|---|---|---|---|---|
+| 1 GPU (ref) | 20 155 | — | — | — | 20 155 | 20 Go |
+| 2 GPU sans spread | 20 158 | 0 | — | — | 20 158 | modèle sur GPU 0 |
+| **2 GPU spread** | **10 527** | **13 925** | — | — | **24 452** | ~10 Go/GPU |
+| 4 GPU sans spread | 20 164 | 0 | 0 | 0 | 20 164 | modèle sur GPU 0 |
+| **4 GPU spread** | **5 857** | **8 769** | **9 147** | **8 877** | **32 650** | ~5 Go/GPU |
+
+**Observation** : La VRAM totale utilisée augmente avec le nombre de GPU (overhead du contexte CUDA + structures de gestion par GPU). Le modèle est bien splitté mais avec un surcoût mémoire non négligeable.
+
+---
+
+## 2. Mono-session — Prefill ramp-up
+
+Sortie fixée à 50 tokens, prompt d'entrée croissant.
+
+| Input tokens | 1 GPU (ref) | 2 GPU spread | 4 GPU spread |
+|---|---|---|---|
+| 100 | 1 591 | 1 401 | 1 138 |
+| 500 | 2 952 | 2 431 | 1 750 |
+| 1 000 | 2 934 | 2 990 | 1 890 |
+| 2 000 | 3 108 | 3 240 | 1 965 |
+| 4 000 | 3 098 | 3 479 | 2 001 |
+| 8 000 | 3 137 | 3 498 | 1 997 |
+| 16 000 | 3 120 | 3 436 | 1 962 |
+
+### Analyse prefill
+
+| Config | Prefill @500 t | Scaling | Prefill max | Scaling |
+|---|---|---|---|---|
+| 1 GPU (ref) | 2 952 | 1.00× | 3 137 | 1.00× |
+| 2 GPU spread | 2 431 | **0.82×** | 3 498 | **1.12×** |
+| 4 GPU spread | 1 750 | **0.59×** | 2 001 | **0.64×** |
+
+**Constat majeur** : Le prefill est **dégradé** par le spread pour les petits contextes (overhead de synchronisation inter-GPU via PCIe). Le 2 GPU spread gagne légèrement à >2000 tokens (bande passante mémoire cumulée), mais le 4 GPU spread est systématiquement plus lent (~0.6× de 1 GPU). L'absence de NVLink est le goulot.
+
+---
+
+## 3. Mono-session — Génération ramp-up
+
+Prompt court, sortie croissante.
+
+| Target tokens | 1 GPU (ref) | 2 GPU spread | 4 GPU spread |
+|---|---|---|---|
+| 50 | 84.36 | 82.76 | 76.99 |
+| 200 | 83.08 | 81.54 | 76.02 |
+| 500 | 82.85 | 81.32 | 76.10 |
+| 1 000 | 82.82 | 81.29 | 76.99 |
+| 2 000 | 82.77 | 81.31 | 77.17 |
+| 4 000 | 82.79 | 81.34 | 77.21 |
+
+### Analyse génération
+
+| Config | Gen @50 t | Scaling | Perte |
+|---|---|---|---|
+| 1 GPU (ref) | 84.36 | 1.00× | — |
+| 2 GPU spread | 82.76 | **0.98×** | **-1.9%** |
+| 4 GPU spread | 76.99 | **0.91×** | **-8.7%** |
+
+**Constat** : La génération token-par-token est par nature séquentielle. Distribuer sur plus de GPU ajoute de la latence de communication PCIe à chaque step. Plus de GPU = plus de hops = plus lent. Le 2 GPU perd ~2%, le 4 GPU perd ~9%.
+
+---
+
+## 4. Concurrence — Résumé par niveau
+
+Prompt ~500 tokens, sortie 50 tokens.
+
+### 1 session
+
+| Config | Gen/sess (t/s) | Throughput (t/s) | VRAM (MiB) |
+|---|---|---|---|
+| 1 GPU | 84.6 | 84.6 | 20 155 |
+| 2 GPU spread | 82.6 | 82.6 | 24 452 |
+| 4 GPU spread | 80.0 | 80.0 | 32 650 |
+
+### 2 sessions
+
+| Config | Gen/sess (t/s) | Throughput (t/s) | VRAM (MiB) |
+|---|---|---|---|
+| 1 GPU | 43.3 | 86.6 | 21 839 |
+| 2 GPU spread | 42.6 | 85.2 | 26 554 |
+| 4 GPU spread | 38.6 | 77.2 | 35 002 |
+
+### 4 sessions
+
+| Config | Gen/sess (t/s) | Throughput (t/s) | VRAM (MiB) |
+|---|---|---|---|
+| 1 GPU | 31.5 | 126.1 | 28 345 |
+| 2 GPU spread | 30.9 | 123.5 | 33 834 |
+| 4 GPU spread | 29.9 | 119.6 | 42 810 |
+
+### 8 sessions
+
+| Config | Gen/sess (t/s) | Throughput (t/s) | VRAM (MiB) | Statut |
+|---|---|---|---|---|
+| 1 GPU | **OOM** | — | >45 000 | CRASH |
+| 2 GPU sans spread | 21.7 | 173.5 | 60 672 | OK |
+| 4 GPU sans spread | 23.0 | 184.2 | 60 678 | OK |
+| **2 GPU spread** | **23.2** | **185.5** | **60 672** | **OK** |
+| **4 GPU spread** | **20.7** | **165.4** | **70 674** | **OK** |
+
+### 16 sessions
+
+| Config | Gen/sess (t/s) | Throughput (t/s) | VRAM (MiB) | Statut |
+|---|---|---|---|---|
+| 2 GPU spread | **0.3** | **5.6** | 35 346 | **CPU OFFLOAD** |
+| 4 GPU spread | **0.4** | **6.0** | 36 220 | **CPU OFFLOAD** |
+
+---
+
+## 5. Concurrence — Détail par session (8 sessions, run médian)
+
+### 2 GPU spread — 8 sessions (Run 2)
+
+| Session | Prefill (t/s) | Gen (t/s) | Tokens gen | Total (s) | Wall (s) |
+|---|---|---|---|---|---|
+| 1 | 2 424.17 | 18.39 | 50 | 3.191 | 3.196 |
+| 2 | 471.58 | 24.08 | 50 | 3.278 | 3.290 |
+| 3 | 471.87 | 24.33 | 50 | 3.274 | 3.286 |
+| 4 | 472.72 | 24.86 | 50 | 3.272 | 3.283 |
+| 5 | 472.16 | 24.59 | 50 | 3.268 | 3.284 |
+| 6 | 471.00 | 23.59 | 50 | 3.269 | 3.274 |
+| 7 | 471.28 | 23.83 | 50 | 3.268 | 3.276 |
+| 8 | 470.70 | 23.35 | 50 | 3.267 | 3.273 |
+
+Throughput total : gen=187.0 t/s, prefill=5 725 t/s
+VRAM : GPU0=29 659, GPU1=31 009 MiB (total=60 668 MiB)
+
+**Observation** : Session 1 a un prefill anormalement élevé (2 424 t/s vs ~471 pour les autres) car elle bénéficie du prompt déjà en cache. Sa gen est plus basse (18.4 vs ~24 t/s).
+
+### 4 GPU spread — 8 sessions (Run 2)
+
+| Session | Prefill (t/s) | Gen (t/s) | Tokens gen | Total (s) | Wall (s) |
+|---|---|---|---|---|---|
+| 1 | 950.12 | 15.50 | 50 | 3.952 | 3.958 |
+| 2 | 326.88 | 23.00 | 50 | 4.032 | 4.041 |
+| 3 | 325.45 | 21.87 | 50 | 4.029 | 4.044 |
+| 4 | 326.32 | 22.53 | 50 | 4.032 | 4.046 |
+| 5 | 947.67 | 15.39 | 50 | 3.946 | 3.956 |
+| 6 | 326.60 | 22.76 | 50 | 4.026 | 4.042 |
+| 7 | 326.03 | 22.31 | 50 | 4.026 | 4.037 |
+| 8 | 325.74 | 22.08 | 50 | 4.026 | 4.031 |
+
+Throughput total : gen=165.4 t/s, prefill=3 855 t/s
+VRAM : GPU0=16 203, GPU1=17 995, GPU2=18 401, GPU3=18 075 (total=70 674 MiB)
+
+**Observation** : Forte asymétrie. Sessions 1 et 5 ont un prefill ~3× plus rapide (950 vs 326) mais gen plus basse (15.4 vs ~22 t/s). Le scheduler Ollama ne distribue pas équitablement le travail entre les GPU.
+
+---
+
+## 6. Problème critique : 16 sessions — CPU offloading
+
+À 16 sessions parallèles, sur 2 GPU comme sur 4 GPU, Ollama **recharge le modèle sur GPU 0 seul** (~35 Go) et les autres GPU tombent à 437 MiB (contexte CUDA vide). Le modèle déborde en RAM CPU, ce qui explique les vitesses catastrophiques :
+
+| Config 16 sess | Gen/sess | Wall time | VRAM GPU0 | VRAM GPU1+ |
+|---|---|---|---|---|
+| 2 GPU spread | 0.3-0.4 t/s | ~290 s | 34 905 | 437 |
+| 4 GPU spread | 0.4 t/s | ~300 s | 34 905 | 437 chacun |
+
+**Cause probable** : OLLAMA_NUM_PARALLEL=16 nécessite 16 KV caches simultanés. L'allocation totale dépasse la VRAM cumulée des GPU visibles, Ollama abandonne le spread et recharge le modèle sur un seul GPU avec débordement CPU.
+
+---
+
+## 7. Scaling factor — Synthèse
+
+### Mono-session (prefill @500 tokens / gen @50 tokens)
+
+| Config | Prefill scaling | Gen scaling |
+|---|---|---|
+| 1 GPU (ref) | 1.00× | 1.00× |
+| 2 GPU spread | 0.82× | 0.98× |
+| 4 GPU spread | 0.59× | 0.91× |
+
+### Throughput total en concurrence
+
+| Config | 1 sess | 4 sess | 8 sess |
+|---|---|---|---|
+| 1 GPU | 84.6 t/s | 126.1 t/s | OOM |
+| 2 GPU spread | 82.6 t/s | 123.5 t/s | **185.5 t/s** |
+| 4 GPU spread | 80.0 t/s | 119.6 t/s | **165.4 t/s** |
+
+### Scaling du throughput 8 sessions vs 1 GPU mono
+
+| Config | Throughput 8 sess | vs 1 GPU mono |
+|---|---|---|
+| 2 GPU spread | 185.5 t/s | **2.19×** |
+| 4 GPU spread | 165.4 t/s | **1.95×** |
+| 2 GPU sans spread | 173.5 t/s | 2.05× |
+| 4 GPU sans spread | 184.2 t/s | 2.19× |
+
+---
+
+## 8. Conclusions
+
+### OLLAMA_SCHED_SPREAD=true — Impact réel
+
+1. **La distribution du modèle fonctionne** : le modèle est bien splitté sur les N GPU visibles, ce qui est vérifié par nvidia-smi.
+
+2. **Pas de gain en mono-session** — c'est **pire** :
+   - Le prefill est dégradé (0.82× à 2 GPU, 0.59× à 4 GPU) à cause de l'overhead PCIe (pas de NVLink).
+   - La génération perd 2% (2 GPU) à 9% (4 GPU) car chaque step nécessite une synchronisation inter-GPU.
+   - Plus on ajoute de GPU, plus la dégradation est forte.
+
+3. **Pas de gain significatif en concurrence non plus** :
+   - 2 GPU spread (185.5 t/s @ 8 sess) ≈ 2 GPU sans spread (173.5 t/s) — légère amélioration (+7%).
+   - 4 GPU spread (165.4 t/s @ 8 sess) < 4 GPU sans spread (184.2 t/s) — **pire** (-10%).
+   - Le spread ajoute de l'overhead de communication qui annule le bénéfice de la répartition.
+
+4. **16 sessions : catastrophe** — Ollama recharge le modèle sur un seul GPU et tombe en CPU offloading (~0.4 t/s/session). C'est un bug/limitation du scheduler Ollama.
+
+### Recommandation
+
+**Pour ce serveur (PCIe PHB, pas de NVLink) avec granite4:small-h (19 Go) :**
+- **Configuration optimale mono-session : 1 GPU** — toute la bande passante mémoire dédiée, pas d'overhead inter-GPU.
+- **Configuration optimale concurrence : 2 GPU sans spread** avec OLLAMA_NUM_PARALLEL=4-8 — les GPU supplémentaires servent de réserve VRAM pour les KV caches, sans pénaliser le compute.
+- **OLLAMA_SCHED_SPREAD=true est contre-productif** sur PCIe sans NVLink pour un modèle qui tient sur 1 GPU.
+
+### Quand spread serait utile
+
+Le spread serait pertinent dans ces cas :
+- **Modèle trop gros pour 1 GPU** (>45 Go) — obligation de splitter.
+- **NVLink disponible** — latence inter-GPU beaucoup plus faible.
+- **Très haute concurrence** (>8 sessions) avec un modèle petit et beaucoup de VRAM libre.
+
+---
+
+## 9. Fichiers de données
+
+- `/root/benchmark-granite/phase6_spread_results/2gpu/` — JSON baseline + concurrence 2 GPU
+- `/root/benchmark-granite/phase6_spread_results/4gpu/` — JSON baseline + concurrence 4 GPU
+- `/root/benchmark-granite/phase6_2gpu_spread_rapport.md` — Rapport détaillé 2 GPU
+- `/root/benchmark-granite/phase6_4gpu_spread_rapport.md` — Rapport détaillé 4 GPU
+- Scripts : `bench_phase6_spread.py` (paramétrable), `run_phase6_spread.sh`
+
+**Note** : Le test 8 GPU spread n'a pas été exécuté. Compte tenu de la tendance observée (dégradation croissante avec plus de GPU), les résultats attendus seraient encore pires que 4 GPU.

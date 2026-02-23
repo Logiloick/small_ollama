@@ -24,9 +24,11 @@ Le spread est **confirmé fonctionnel** : le modèle est réellement distribué 
 
 ---
 
-## 2. Mono-session — Prefill ramp-up
+## 2. Mono-session — Prefill en fonction de la taille du prompt d'entrée
 
-Sortie fixée à 50 tokens, prompt d'entrée croissant.
+Sortie fixée à 50 tokens, prompt d'entrée croissant de 100 à 16 000 tokens.
+
+### Tableau brut (t/s)
 
 | Input tokens | 1 GPU (ref) | 2 GPU spread | 4 GPU spread |
 |---|---|---|---|
@@ -38,15 +40,47 @@ Sortie fixée à 50 tokens, prompt d'entrée croissant.
 | 8 000 | 3 137 | 3 498 | 1 997 |
 | 16 000 | 3 120 | 3 436 | 1 962 |
 
-### Analyse prefill
+### Scaling vs 1 GPU par taille de prompt
 
-| Config | Prefill @500 t | Scaling | Prefill max | Scaling |
-|---|---|---|---|---|
-| 1 GPU (ref) | 2 952 | 1.00× | 3 137 | 1.00× |
-| 2 GPU spread | 2 431 | **0.82×** | 3 498 | **1.12×** |
-| 4 GPU spread | 1 750 | **0.59×** | 2 001 | **0.64×** |
+| Input tokens | 2 GPU spread vs 1 GPU | 4 GPU spread vs 1 GPU |
+|---|---|---|
+| 100 | **0.88×** (-12%) | **0.72×** (-28%) |
+| 500 | **0.82×** (-18%) | **0.59×** (-41%) |
+| 1 000 | **1.02×** (+2%) | **0.64×** (-36%) |
+| 2 000 | **1.04×** (+4%) | **0.63×** (-37%) |
+| 4 000 | **1.12×** (+12%) | **0.65×** (-35%) |
+| 8 000 | **1.12×** (+12%) | **0.64×** (-36%) |
+| 16 000 | **1.10×** (+10%) | **0.63×** (-37%) |
 
-**Constat majeur** : Le prefill est **dégradé** par le spread pour les petits contextes (overhead de synchronisation inter-GPU via PCIe). Le 2 GPU spread gagne légèrement à >2000 tokens (bande passante mémoire cumulée), mais le 4 GPU spread est systématiquement plus lent (~0.6× de 1 GPU). L'absence de NVLink est le goulot.
+### Analyse — Le croisement 2 GPU spread
+
+Le 2 GPU spread montre un **point de croisement à ~1 000 tokens** :
+
+- **< 1 000 tokens** : 2 GPU spread est **plus lent** que 1 GPU. L'overhead PCIe (latence de synchronisation entre les 2 GPU) domine car il y a peu de données à traiter. Le coût fixe de communication est supérieur au gain de bande passante.
+
+- **≥ 1 000 tokens** : 2 GPU spread devient **plus rapide** que 1 GPU (+4% à +12%). La bande passante mémoire cumulée (2 × 864 Go/s = 1 728 Go/s) commence à compenser l'overhead. Le pic est atteint à 4 000-8 000 tokens avec **3 498 t/s** (+12% vs 3 137 sur 1 GPU).
+
+- **16 000 tokens** : léger recul à +10% — le prefill est déjà compute-bound à cette taille et la double bande passante n'aide plus autant.
+
+### Analyse — Le 4 GPU spread reste toujours derrière
+
+Le 4 GPU spread est **systématiquement 35-41% plus lent** que 1 GPU, quelle que soit la taille du prompt. Contrairement au 2 GPU, il n'y a **aucun point de croisement** — l'overhead de 3 hops PCIe par token ne se rattrape jamais.
+
+Cela confirme que sur PCIe (sans NVLink), il y a un **sweet spot à 2 GPU** pour le prefill des gros contextes, mais au-delà c'est contre-productif.
+
+### TTFT (Time To First Token)
+
+| Input tokens | 1 GPU (ref) | 2 GPU spread | 4 GPU spread |
+|---|---|---|---|
+| 100 | 0.16 s | 0.16 s | 0.18 s |
+| 500 | 0.21 s | 0.24 s | 0.30 s |
+| 1 000 | 0.33 s | 0.33 s | 0.47 s |
+| 2 000 | 0.54 s | 0.52 s | 0.80 s |
+| 4 000 | 0.98 s | 0.88 s | 1.47 s |
+| 8 000 | 1.85 s | 1.67 s | 2.85 s |
+| 16 000 | 3.61 s | 3.29 s | 5.69 s |
+
+Le TTFT reflète le même comportement : 2 GPU spread est plus rapide à partir de ~2 000 tokens (1.67 s vs 1.85 s à 8K, -10%). Le 4 GPU spread est toujours plus lent (2.85 s vs 1.85 s à 8K, +54%).
 
 ---
 
@@ -177,13 +211,15 @@ VRAM : GPU0=16 203, GPU1=17 995, GPU2=18 401, GPU3=18 075 (total=70 674 MiB)
 
 ## 7. Scaling factor — Synthèse
 
-### Mono-session (prefill @500 tokens / gen @50 tokens)
+### Mono-session
 
-| Config | Prefill scaling | Gen scaling |
-|---|---|---|
-| 1 GPU (ref) | 1.00× | 1.00× |
-| 2 GPU spread | 0.82× | 0.98× |
-| 4 GPU spread | 0.59× | 0.91× |
+| Config | Prefill @500 t | Prefill @8000 t | Gen @50 t |
+|---|---|---|---|
+| 1 GPU (ref) | 1.00× | 1.00× | 1.00× |
+| 2 GPU spread | 0.82× | **1.12×** | 0.98× |
+| 4 GPU spread | 0.59× | 0.64× | 0.91× |
+
+Le 2 GPU spread est le seul à dépasser 1 GPU, uniquement en prefill de grands contextes (≥1 000 tokens).
 
 ### Throughput total en concurrence
 
@@ -210,10 +246,10 @@ VRAM : GPU0=16 203, GPU1=17 995, GPU2=18 401, GPU3=18 075 (total=70 674 MiB)
 
 1. **La distribution du modèle fonctionne** : le modèle est bien splitté sur les N GPU visibles, ce qui est vérifié par nvidia-smi.
 
-2. **Pas de gain en mono-session** — c'est **pire** :
-   - Le prefill est dégradé (0.82× à 2 GPU, 0.59× à 4 GPU) à cause de l'overhead PCIe (pas de NVLink).
-   - La génération perd 2% (2 GPU) à 9% (4 GPU) car chaque step nécessite une synchronisation inter-GPU.
-   - Plus on ajoute de GPU, plus la dégradation est forte.
+2. **En mono-session, le résultat dépend de la taille du prompt** :
+   - **2 GPU spread** : plus lent à <1 000 tokens (-18%), mais **plus rapide à ≥1 000 tokens** (+4% à +12% en prefill). Le TTFT est meilleur à gros contexte (1.67 s vs 1.85 s à 8K tokens). La génération perd seulement 2%.
+   - **4 GPU spread** : toujours plus lent, quelle que soit la taille (-35% à -41% en prefill, -9% en gen). L'overhead de 3 hops PCIe ne se rattrape jamais.
+   - La génération (séquentielle, token par token) souffre de la latence PCIe cumulée à chaque step.
 
 3. **Pas de gain significatif en concurrence non plus** :
    - 2 GPU spread (185.5 t/s @ 8 sess) ≈ 2 GPU sans spread (173.5 t/s) — légère amélioration (+7%).

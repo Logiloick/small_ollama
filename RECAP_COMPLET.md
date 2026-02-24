@@ -21,40 +21,38 @@
 ## Baseline 1 GPU (Phase 2)
 
 Config : CUDA_VISIBLE_DEVICES=0, num_ctx=32768, config par défaut Ollama.
-VRAM utilisée : 20.2 Go sur GPU 0.
+VRAM utilisée : 20.2 Go sur GPU 0. *Re-benchmarké le 2026-02-24.*
 
 ### Prefill (sortie fixée à 50 tokens)
 
 | Input tokens | Prefill (t/s) | Gen (t/s) | TTFT (s) |
 |---|---|---|---|
-| 106 | 1 591 | 84.26 | 0.16 |
-| 377 | 2 952 | 84.19 | 0.21 |
-| 720 | 2 934 | 84.12 | 0.33 |
-| 1 406 | 3 108 | 84.02 | 0.54 |
-| 2 773 | 3 098 | 83.56 | 0.98 |
-| 5 508 | 3 137 | 83.32 | 1.85 |
-| 10 986 | 3 120 | 81.86 | 3.61 |
+| 106 | 1 555 | 82.91 | 0.16 |
+| 377 | 2 890 | 82.83 | 0.22 |
+| 720 | 2 863 | 82.62 | 0.34 |
+| 1 406 | 3 040 | 82.57 | 0.55 |
+| 2 773 | 3 022 | 82.22 | 1.01 |
+| 5 508 | 3 056 | 81.83 | 1.90 |
+| 10 986 | 3 033 | 80.17 | 3.73 |
 
-Prefill plafonne à ~3 100-3 140 t/s dès ~500 tokens. TTFT linéaire.
+Prefill plafonne à ~3 000-3 060 t/s dès ~1 400 tokens. TTFT linéaire.
 
 ### Génération (prompt court, sortie croissante)
 
 | Target | Tokens réels | Gen (t/s) |
 |---|---|---|
-| 50 | 50 | 84.36 |
-| 200 | 200 | 83.08 |
-| 500 | 500 | 82.85 |
-| 1 000 | 751 | 82.82 |
-| 2 000 | 837 | 82.77 |
-| 4 000 | 881 | 82.79 |
+| 50 | 50 | 82.07 |
+| 200 | 200 | 81.31 |
+| 500 | 500 | 81.29 |
+| 1 000 | 801 | 81.26 |
 
-Génération très stable ~82.8-84.4 t/s. Le modèle s'arrête naturellement vers 800-880 tokens (EOS).
+Génération très stable ~81.3-82.1 t/s. Le modèle s'arrête naturellement vers 800 tokens (EOS). Test interrompu au-delà de target=1 000 (crash Ollama).
 
 ---
 
 ## Optimisation (Phase 3)
 
-Baseline : prefill=2 948 t/s, gen=84.24 t/s, VRAM=20.2 Go.
+Baseline : prefill=2 890 t/s, gen=82.83 t/s, VRAM=20.2 Go. *Chiffres Phases 3-4 ci-dessous issus de la session du 23/02 (gen ~84 t/s) ; écart ~2-3% avec le re-benchmark du 24/02 (gen ~82 t/s) dû à la variance inter-session.*
 
 ### Paramètres testés
 
@@ -131,17 +129,41 @@ Détail 4 sessions : gen par session = 29-34 t/s (asymétrique).
 
 Le modèle est bien distribué. Surcoût VRAM par GPU supplémentaire (~2-3 Go d'overhead).
 
-### Mono-session — Spread DÉGRADE les performances
+### Mono-session — Prefill : scaling par taille de prompt
 
-| Config | Prefill @500 (t/s) | Scaling | Gen @50 (t/s) | Scaling |
-|---|---|---|---|---|
-| 1 GPU (ref) | 2 952 | 1.00× | 84.36 | 1.00× |
-| 2 GPU spread | 2 431 | **0.82×** | 82.76 | **0.98×** |
-| 4 GPU spread | 1 750 | **0.59×** | 76.99 | **0.91×** |
+Sortie fixée à 50 tokens, prompt d'entrée croissant.
 
-Le prefill est lourdement pénalisé (0.59× à 4 GPU). La génération perd 2-9%. Cause : overhead PCIe (PHB, pas de NVLink) à chaque synchronisation inter-GPU.
+| Target tokens | Tokens réels | 1 GPU (ref) | 2 GPU spread | Scaling 2GPU | 4 GPU spread | Scaling 4GPU |
+|---|---|---|---|---|---|---|
+| 100 | 106 | 1 555 | 1 401 | **0.90×** | 1 138 | **0.73×** |
+| 500 | 377 | 2 890 | 2 431 | **0.84×** | 1 750 | **0.61×** |
+| 1 000 | 720 | 2 863 | 2 990 | **1.04×** | 1 890 | **0.66×** |
+| 2 000 | 1 406 | 3 040 | 3 240 | **1.07×** | 1 965 | **0.65×** |
+| 4 000 | 2 773 | 3 022 | 3 479 | **1.15×** | 2 001 | **0.66×** |
+| 8 000 | 5 508 | 3 056 | 3 498 | **1.14×** | 1 997 | **0.65×** |
+| 16 000 | 10 986 | 3 033 | 3 436 | **1.13×** | 1 962 | **0.65×** |
+
+*Tous les tests utilisent la même fonction `make_prompt()` — les tokens réels sont identiques pour chaque config. 1 GPU re-benchmarké le 2026-02-24.*
+
+**Point de croisement 2 GPU spread à ~1 000 tokens** : en dessous, l'overhead PCIe domine (-10% à -16%). Au-dessus, la bande passante mémoire cumulée (2×864 Go/s) compense et le spread devient **+4% à +15% plus rapide** que 1 GPU. Pic à 4K-8K tokens (3 498 t/s vs 3 022-3 056).
+
+**4 GPU spread : toujours derrière** (-34% à -39%), aucun point de croisement. L'overhead de 3 hops PCIe ne se rattrape jamais.
+
+### Mono-session — Génération
+
+| Config | Gen @50 (t/s) | Scaling |
+|---|---|---|
+| 1 GPU (ref) | 82.07 | 1.00× |
+| 2 GPU spread | 82.76 | **1.01×** (+1%) |
+| 4 GPU spread | 76.99 | **0.94×** (-6%) |
+
+*1 GPU re-benchmarké le 2026-02-24. La génération spread est quasi identique à 1 GPU à 2 GPU.*
+
+La génération (séquentielle, token par token) souffre de la latence PCIe cumulée à chaque step.
 
 ### Concurrence — Comparaison avec et sans spread
+
+*Valeurs 1 GPU et sans spread issues de la Phase 4/6 (session du 23/02).*
 
 | Config | 1 sess | 4 sess | 8 sess | 16 sess |
 |---|---|---|---|---|
@@ -163,13 +185,13 @@ Le prefill est lourdement pénalisé (0.59× à 4 GPU). La génération perd 2-9
 
 ### Conclusion OLLAMA_SCHED_SPREAD
 
-**OLLAMA_SCHED_SPREAD=true est CONTRE-PRODUCTIF** sur ce serveur (PCIe PHB, pas de NVLink) pour un modèle qui tient sur 1 GPU :
+**OLLAMA_SCHED_SPREAD=true** — bilan mitigé sur ce serveur (PCIe PHB, pas de NVLink) :
 
-1. **Mono-session** : toujours pire que 1 GPU (-2% à -41% selon métrique et nombre de GPU).
-2. **Concurrence** : marginal à 2 GPU (+7% à 8 sess), pire à 4 GPU (-10% à 8 sess).
-3. **16 sessions** : impossible (CPU offloading).
-4. **Config optimale** : rester sur 2 GPU sans spread avec NUM_PARALLEL=4-8 (GPU supplémentaires = réserve VRAM KV cache).
-5. Le spread serait utile avec NVLink ou pour des modèles trop gros pour 1 GPU.
+1. **Mono-session 2 GPU spread** : **bénéfique pour les gros contextes** (prefill +4% à +15% au-dessus de 1 000 tokens), neutre en génération (~+1%). Pénalisant pour les petits prompts (-10% à -16% en dessous de 1 000 tokens).
+2. **Mono-session 4 GPU spread** : toujours pire que 1 GPU (-34% à -39% en prefill, -6% en gen). L'overhead de 3 hops PCIe ne se rattrape jamais.
+3. **Concurrence** : marginal à 2 GPU (+7% à 8 sess), pire à 4 GPU (-10% à 8 sess).
+4. **16 sessions** : impossible (CPU offloading).
+5. **Config optimale** : 1 GPU pour petits prompts, 2 GPU spread pour gros contextes (≥1 000 tokens). Au-delà de 2 GPU, le spread est contre-productif sur PCIe sans NVLink.
 
 Détail complet : `phase6_spread_comparatif.md`, rapports par GPU : `phase6_2gpu_spread_rapport.md`, `phase6_4gpu_spread_rapport.md`.
 

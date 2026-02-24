@@ -1,0 +1,581 @@
+======================================================================
+PHASE 6 — 4 GPU AVEC OLLAMA_SCHED_SPREAD=true
+Devices: 0,1,2,3
+Date: 2026-02-24 11:05:59
+======================================================================
+
+Redémarrage Ollama (4 GPU, SPREAD=true, NUM_PARALLEL=1)...
+Ollama démarré.
+  Warmup... OK
+
+======================================================================
+VÉRIFICATION DISTRIBUTION VRAM
+======================================================================
+
+VRAM par GPU après warmup :
+0, 6021
+1, 8933
+2, 9311
+3, 9041
+4, 0
+5, 0
+6, 0
+7, 0
+
+GPU avec >1 Go VRAM : [0, 1, 2, 3]
+  => Modèle distribué sur 4 GPU ✓
+
+
+======================================================================
+BASELINE MONO-SESSION — 4 GPU spread
+======================================================================
+
+======================================================================
+TEST 1: MONTÉE EN PUISSANCE PREFILL (4 GPU spread)
+======================================================================
+
+--- Prompt ~100 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=1204.33 t/s (106 tokens), gen=97.74 t/s, total=0.718s
+  Run 2/3... prefill=1226.95 t/s (106 tokens), gen=97.69 t/s, total=0.715s
+  Run 3/3... prefill=1227.91 t/s (106 tokens), gen=97.7 t/s, total=0.718s
+  MÉDIANE: prefill=1226.95 t/s, gen=97.7 t/s
+
+--- Prompt ~500 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=1942.05 t/s (377 tokens), gen=97.73 t/s, total=0.817s
+  Run 2/3... prefill=1946.14 t/s (377 tokens), gen=97.77 t/s, total=0.818s
+  Run 3/3... prefill=1940.64 t/s (377 tokens), gen=97.43 t/s, total=0.823s
+  MÉDIANE: prefill=1942.05 t/s, gen=97.73 t/s
+
+--- Prompt ~1000 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=2134.63 t/s (720 tokens), gen=97.72 t/s, total=0.959s
+  Run 2/3... prefill=2133.52 t/s (720 tokens), gen=97.75 t/s, total=0.958s
+  Run 3/3... prefill=2133.6 t/s (720 tokens), gen=97.39 t/s, total=0.964s
+  MÉDIANE: prefill=2133.6 t/s, gen=97.72 t/s
+
+--- Prompt ~2000 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=2235.54 t/s (1406 tokens), gen=97.68 t/s, total=1.259s
+  Run 2/3... prefill=2231.36 t/s (1406 tokens), gen=97.73 t/s, total=1.26s
+  Run 3/3... prefill=2230.78 t/s (1406 tokens), gen=97.77 t/s, total=1.26s
+  MÉDIANE: prefill=2231.36 t/s, gen=97.73 t/s
+
+--- Prompt ~4000 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=2276.9 t/s (2773 tokens), gen=97.28 t/s, total=1.857s
+  Run 2/3... prefill=2274.86 t/s (2773 tokens), gen=97.32 t/s, total=1.858s
+  Run 3/3... prefill=2278.45 t/s (2773 tokens), gen=97.31 t/s, total=1.861s
+  MÉDIANE: prefill=2276.9 t/s, gen=97.31 t/s
+
+--- Prompt ~8000 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=2274.34 t/s (5508 tokens), gen=97.24 t/s, total=3.073s
+  Run 2/3... prefill=2273.47 t/s (5508 tokens), gen=97.16 t/s, total=3.08s
+  Run 3/3... prefill=2272.96 t/s (5508 tokens), gen=97.26 t/s, total=3.076s
+  MÉDIANE: prefill=2273.47 t/s, gen=97.24 t/s
+
+--- Prompt ~16000 tokens (num_predict=50, 3 runs) ---
+  Run 1/3... prefill=2225.2 t/s (10986 tokens), gen=96.44 t/s, total=5.626s
+  Run 2/3... prefill=2221.76 t/s (10986 tokens), gen=96.34 t/s, total=5.634s
+  Run 3/3... prefill=2222.96 t/s (10986 tokens), gen=96.34 t/s, total=5.631s
+  MÉDIANE: prefill=2222.96 t/s, gen=96.34 t/s
+
+======================================================================
+TEST 2: MONTÉE EN PUISSANCE GÉNÉRATION (4 GPU spread)
+======================================================================
+
+--- num_predict=50 (3 runs) ---
+  Run 1/3... prefill=982.28 t/s, gen=93.99 t/s (50 tokens), total=0.71s
+  Run 2/3... prefill=990.7 t/s, gen=93.88 t/s (50 tokens), total=0.707s
+  Run 3/3... prefill=988.76 t/s, gen=93.89 t/s (50 tokens), total=0.708s
+  MÉDIANE: gen=93.89 t/s, tokens=50
+
+--- num_predict=200 (3 runs) ---
+  Run 1/3... prefill=982.18 t/s, gen=92.67 t/s (200 tokens), total=2.459s
+  Run 2/3... prefill=989.47 t/s, gen=92.61 t/s (200 tokens), total=2.452s
+  Run 3/3... prefill=988.93 t/s, gen=92.71 t/s (200 tokens), total=2.452s
+  MÉDIANE: gen=92.67 t/s, tokens=200
+
+--- num_predict=500 (3 runs) ---
+  Run 1/3... prefill=991.34 t/s, gen=92.56 t/s (500 tokens), total=5.866s
+  Run 2/3... prefill=991.42 t/s, gen=92.64 t/s (500 tokens), total=5.905s
+  Run 3/3... prefill=987.57 t/s, gen=92.69 t/s (500 tokens), total=5.926s
+  MÉDIANE: gen=92.64 t/s, tokens=500
+
+--- num_predict=1000 (3 runs) ---
+  Run 1/3... prefill=992.98 t/s, gen=94.09 t/s (858 tokens), total=9.841s
+  Run 2/3... prefill=990.71 t/s, gen=93.88 t/s (773 tokens), total=8.912s
+  Run 3/3... prefill=989.47 t/s, gen=93.93 t/s (802 tokens), total=9.232s
+  MÉDIANE: gen=93.93 t/s, tokens=802
+
+--- num_predict=2000 (3 runs) ---
+  Run 1/3... prefill=982.03 t/s, gen=93.86 t/s (750 tokens), total=8.649s
+  Run 2/3... prefill=989.54 t/s, gen=94.38 t/s (1018 tokens), total=11.693s
+  Run 3/3... prefill=988.09 t/s, gen=93.3 t/s (609 tokens), total=7.111s
+  MÉDIANE: gen=93.86 t/s, tokens=750
+
+--- num_predict=4000 (3 runs) ---
+  Run 1/3... prefill=988.73 t/s, gen=93.92 t/s (797 tokens), total=9.175s
+  Run 2/3... prefill=992.98 t/s, gen=94.69 t/s (1281 tokens), total=14.52s
+  Run 3/3... prefill=991.84 t/s, gen=93.74 t/s (751 tokens), total=8.663s
+  MÉDIANE: gen=93.92 t/s, tokens=797
+
+
+======================================================================
+RÉSUMÉ BASELINE 4 GPU spread
+======================================================================
+
+  Input tokens |  Prefill t/s |    Gen t/s |   TTFT (s) |  Total (s)
+----------------------------------------------------------------------
+           100 |      1226.95 |       97.7 |       0.16 |       0.72
+           500 |      1942.05 |      97.73 |       0.27 |       0.82
+          1000 |       2133.6 |      97.72 |       0.41 |       0.96
+          2000 |      2231.36 |      97.73 |        0.7 |       1.26
+          4000 |       2276.9 |      97.31 |       1.29 |       1.86
+          8000 |      2273.47 |      97.24 |        2.5 |       3.08
+         16000 |      2222.96 |      96.34 |       5.02 |       5.63
+
+ Target tokens |  Actual tokens |    Gen t/s |  Prefill t/s |  Total (s)
+---------------------------------------------------------------------------
+            50 |             50 |      93.89 |       988.76 |       0.71
+           200 |            200 |      92.67 |       988.93 |       2.45
+           500 |            500 |      92.64 |       991.34 |       5.91
+          1000 |            802 |      93.93 |       990.71 |       9.23
+          2000 |            750 |      93.86 |       988.09 |       8.65
+          4000 |            797 |      93.92 |       991.84 |       9.18
+
+
+======================================================================
+CONCURRENCE — 4 GPU spread
+======================================================================
+
+======================================================================
+CONCURRENCE : 1 session(s) — 4 GPU spread (OLLAMA_NUM_PARALLEL=1)
+======================================================================
+  Redémarrage Ollama (NUM_PARALLEL=1, SPREAD=true)... OK
+  Warmup... OK
+  VRAM pré-test:
+  0, 6021
+1, 8933
+2, 9311
+3, 9041
+4, 0
+5, 0
+6, 0
+7, 0
+
+  --- Run 1/3 (1 sessions simultanées) ---
+    Session 1: prefill= 1939.87 t/s, gen= 98.19 t/s, eval_count=50, total=0.819s, wall=0.822s
+    => Throughput total: gen=98.2 t/s, prefill=1939.9 t/s
+    => VRAM total=33306 MiB | Détail: {0: 6021, 1: 8933, 2: 9311, 3: 9041, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 2/3 (1 sessions simultanées) ---
+    Session 1: prefill= 1941.55 t/s, gen= 98.19 t/s, eval_count=50, total=0.818s, wall=0.821s
+    => Throughput total: gen=98.2 t/s, prefill=1941.5 t/s
+    => VRAM total=33306 MiB | Détail: {0: 6021, 1: 8933, 2: 9311, 3: 9041, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 3/3 (1 sessions simultanées) ---
+    Session 1: prefill= 1939.94 t/s, gen= 97.90 t/s, eval_count=50, total=0.817s, wall=0.820s
+    => Throughput total: gen=97.9 t/s, prefill=1939.9 t/s
+    => VRAM total=33306 MiB | Détail: {0: 6021, 1: 8933, 2: 9311, 3: 9041, 4: 0, 5: 0, 6: 0, 7: 0}
+
+======================================================================
+CONCURRENCE : 2 session(s) — 4 GPU spread (OLLAMA_NUM_PARALLEL=2)
+======================================================================
+  Redémarrage Ollama (NUM_PARALLEL=2, SPREAD=true)... OK
+  Warmup... OK
+  VRAM pré-test:
+  0, 6729
+1, 9481
+2, 9863
+3, 9585
+4, 0
+5, 0
+6, 0
+7, 0
+
+  --- Run 1/3 (2 sessions simultanées) ---
+    Session 1: prefill= 1944.57 t/s, gen= 41.45 t/s, eval_count=50, total=1.565s, wall=1.569s
+    Session 2: prefill= 1769.14 t/s, gen= 48.22 t/s, eval_count=50, total=1.588s, wall=1.591s
+    => Throughput total: gen=89.7 t/s, prefill=3713.7 t/s
+    => VRAM total=35666 MiB | Détail: {0: 6731, 1: 9483, 2: 9865, 3: 9587, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 2/3 (2 sessions simultanées) ---
+    Session 1: prefill= 1947.18 t/s, gen= 40.97 t/s, eval_count=50, total=1.562s, wall=1.566s
+    Session 2: prefill= 1776.79 t/s, gen= 47.56 t/s, eval_count=50, total=1.585s, wall=1.588s
+    => Throughput total: gen=88.5 t/s, prefill=3724.0 t/s
+    => VRAM total=35666 MiB | Détail: {0: 6731, 1: 9483, 2: 9865, 3: 9587, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 3/3 (2 sessions simultanées) ---
+    Session 1: prefill= 1944.10 t/s, gen= 41.08 t/s, eval_count=50, total=1.560s, wall=1.563s
+    Session 2: prefill= 1770.14 t/s, gen= 47.68 t/s, eval_count=50, total=1.571s, wall=1.574s
+    => Throughput total: gen=88.8 t/s, prefill=3714.2 t/s
+    => VRAM total=35666 MiB | Détail: {0: 6731, 1: 9483, 2: 9865, 3: 9587, 4: 0, 5: 0, 6: 0, 7: 0}
+
+======================================================================
+CONCURRENCE : 4 session(s) — 4 GPU spread (OLLAMA_NUM_PARALLEL=4)
+======================================================================
+  Redémarrage Ollama (NUM_PARALLEL=4, SPREAD=true)... OK
+  Warmup... OK
+  VRAM pré-test:
+  0, 8917
+1, 11349
+2, 11739
+3, 11445
+4, 0
+5, 0
+6, 0
+7, 0
+
+  --- Run 1/3 (4 sessions simultanées) ---
+    Session 1: prefill= 1934.04 t/s, gen= 27.68 t/s, eval_count=50, total=2.227s, wall=2.231s
+    Session 2: prefill=  698.35 t/s, gen= 37.44 t/s, eval_count=50, total=2.280s, wall=2.286s
+    Session 3: prefill=  695.44 t/s, gen= 35.65 t/s, eval_count=50, total=2.278s, wall=2.283s
+    Session 4: prefill=  696.92 t/s, gen= 36.52 t/s, eval_count=50, total=2.278s, wall=2.281s
+    => Throughput total: gen=137.3 t/s, prefill=4024.8 t/s
+    => VRAM total=43458 MiB | Détail: {0: 8919, 1: 11351, 2: 11741, 3: 11447, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 2/3 (4 sessions simultanées) ---
+    Session 1: prefill= 1053.87 t/s, gen= 29.70 t/s, eval_count=50, total=2.236s, wall=2.242s
+    Session 2: prefill= 1057.46 t/s, gen= 30.29 t/s, eval_count=50, total=2.236s, wall=2.239s
+    Session 3: prefill=  997.35 t/s, gen= 36.78 t/s, eval_count=50, total=2.278s, wall=2.282s
+    Session 4: prefill=  994.35 t/s, gen= 35.91 t/s, eval_count=50, total=2.278s, wall=2.283s
+    => Throughput total: gen=132.7 t/s, prefill=4103.0 t/s
+    => VRAM total=43466 MiB | Détail: {0: 8921, 1: 11353, 2: 11743, 3: 11449, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 3/3 (4 sessions simultanées) ---
+    Session 1: prefill= 1940.55 t/s, gen= 28.19 t/s, eval_count=50, total=2.194s, wall=2.198s
+    Session 2: prefill=  703.95 t/s, gen= 38.30 t/s, eval_count=50, total=2.243s, wall=2.251s
+    Session 3: prefill=  702.44 t/s, gen= 37.34 t/s, eval_count=50, total=2.243s, wall=2.249s
+    Session 4: prefill=  700.94 t/s, gen= 36.44 t/s, eval_count=50, total=2.243s, wall=2.246s
+    => Throughput total: gen=140.3 t/s, prefill=4047.9 t/s
+    => VRAM total=43466 MiB | Détail: {0: 8921, 1: 11353, 2: 11743, 3: 11449, 4: 0, 5: 0, 6: 0, 7: 0}
+
+======================================================================
+CONCURRENCE : 8 session(s) — 4 GPU spread (OLLAMA_NUM_PARALLEL=8)
+======================================================================
+  Redémarrage Ollama (NUM_PARALLEL=8, SPREAD=true)... OK
+  Warmup... OK
+  VRAM pré-test:
+  0, 16363
+1, 18155
+2, 18561
+3, 18235
+4, 0
+5, 0
+6, 0
+7, 0
+
+  --- Run 1/3 (8 sessions simultanées) ---
+    Session 1: prefill=  369.34 t/s, gen= 26.05 t/s, eval_count=50, total=3.502s, wall=3.509s
+    Session 2: prefill=  371.06 t/s, gen= 28.04 t/s, eval_count=50, total=3.502s, wall=3.510s
+    Session 3: prefill= 1062.19 t/s, gen= 18.36 t/s, eval_count=50, total=3.427s, wall=3.435s
+    Session 4: prefill= 1065.73 t/s, gen= 18.59 t/s, eval_count=50, total=3.428s, wall=3.433s
+    Session 5: prefill=  370.65 t/s, gen= 27.52 t/s, eval_count=50, total=3.496s, wall=3.504s
+    Session 6: prefill=  368.92 t/s, gen= 25.60 t/s, eval_count=50, total=3.497s, wall=3.501s
+    Session 7: prefill=  369.77 t/s, gen= 26.52 t/s, eval_count=50, total=3.496s, wall=3.505s
+    Session 8: prefill=  370.20 t/s, gen= 27.01 t/s, eval_count=50, total=3.496s, wall=3.506s
+    => Throughput total: gen=197.7 t/s, prefill=4347.9 t/s
+    => VRAM total=71322 MiB | Détail: {0: 16365, 1: 18157, 2: 18563, 3: 18237, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 2/3 (8 sessions simultanées) ---
+    Session 1: prefill=  731.00 t/s, gen= 19.53 t/s, eval_count=50, total=3.423s, wall=3.429s
+    Session 2: prefill=  732.69 t/s, gen= 19.79 t/s, eval_count=50, total=3.423s, wall=3.427s
+    Session 3: prefill=  441.32 t/s, gen= 25.68 t/s, eval_count=50, total=3.488s, wall=3.492s
+    Session 4: prefill=  443.12 t/s, gen= 27.08 t/s, eval_count=50, total=3.487s, wall=3.493s
+    Session 5: prefill=  729.30 t/s, gen= 19.27 t/s, eval_count=50, total=3.420s, wall=3.427s
+    Session 6: prefill=  443.68 t/s, gen= 27.58 t/s, eval_count=50, total=3.484s, wall=3.488s
+    Session 7: prefill=  442.53 t/s, gen= 26.59 t/s, eval_count=50, total=3.484s, wall=3.491s
+    Session 8: prefill=  441.90 t/s, gen= 26.13 t/s, eval_count=50, total=3.484s, wall=3.491s
+    => Throughput total: gen=191.7 t/s, prefill=4405.5 t/s
+    => VRAM total=71330 MiB | Détail: {0: 16367, 1: 18159, 2: 18565, 3: 18239, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 3/3 (8 sessions simultanées) ---
+    Session 1: prefill=  371.70 t/s, gen= 26.29 t/s, eval_count=50, total=3.480s, wall=3.489s
+    Session 2: prefill= 1060.86 t/s, gen= 18.50 t/s, eval_count=50, total=3.407s, wall=3.413s
+    Session 3: prefill=  373.36 t/s, gen= 28.26 t/s, eval_count=50, total=3.477s, wall=3.484s
+    Session 4: prefill= 1064.62 t/s, gen= 18.74 t/s, eval_count=50, total=3.405s, wall=3.409s
+    Session 5: prefill=  372.97 t/s, gen= 27.74 t/s, eval_count=50, total=3.474s, wall=3.480s
+    Session 6: prefill=  372.54 t/s, gen= 27.24 t/s, eval_count=50, total=3.474s, wall=3.482s
+    Session 7: prefill=  372.12 t/s, gen= 26.75 t/s, eval_count=50, total=3.474s, wall=3.484s
+    Session 8: prefill=  371.29 t/s, gen= 25.82 t/s, eval_count=50, total=3.474s, wall=3.478s
+    => Throughput total: gen=199.3 t/s, prefill=4359.5 t/s
+    => VRAM total=71338 MiB | Détail: {0: 16369, 1: 18161, 2: 18567, 3: 18241, 4: 0, 5: 0, 6: 0, 7: 0}
+
+======================================================================
+CONCURRENCE : 16 session(s) — 4 GPU spread (OLLAMA_NUM_PARALLEL=16)
+======================================================================
+  Redémarrage Ollama (NUM_PARALLEL=16, SPREAD=true)... OK
+  Warmup... OK
+  VRAM pré-test:
+  0, 43553
+1, 44069
+2, 44509
+3, 44101
+4, 0
+5, 0
+6, 0
+7, 0
+
+  --- Run 1/3 (16 sessions simultanées) ---
+    Session 1: prefill=  145.72 t/s, gen= 17.02 t/s, eval_count=50, total=5.947s, wall=5.967s
+    Session 2: prefill=  145.92 t/s, gen= 17.63 t/s, eval_count=50, total=5.947s, wall=5.962s
+    Session 3: prefill=  146.55 t/s, gen= 19.71 t/s, eval_count=50, total=5.945s, wall=5.956s
+    Session 4: prefill=  146.61 t/s, gen= 19.98 t/s, eval_count=50, total=5.942s, wall=5.955s
+    Session 5: prefill=  146.13 t/s, gen= 18.27 t/s, eval_count=50, total=5.940s, wall=5.960s
+    Session 6: prefill=  145.99 t/s, gen= 17.84 t/s, eval_count=50, total=5.940s, wall=5.946s
+    Session 7: prefill=  146.35 t/s, gen= 18.97 t/s, eval_count=50, total=5.940s, wall=5.953s
+    Session 8: prefill=  146.48 t/s, gen= 19.45 t/s, eval_count=50, total=5.940s, wall=5.947s
+    Session 9: prefill=  146.41 t/s, gen= 19.20 t/s, eval_count=50, total=5.938s, wall=5.947s
+    Session 10: prefill= 1938.59 t/s, gen= 10.09 t/s, eval_count=50, total=5.819s, wall=5.823s
+    Session 11: prefill=  146.27 t/s, gen= 18.73 t/s, eval_count=50, total=5.936s, wall=5.942s
+    Session 12: prefill=  145.78 t/s, gen= 17.22 t/s, eval_count=50, total=5.934s, wall=5.950s
+    Session 13: prefill=  145.65 t/s, gen= 16.83 t/s, eval_count=50, total=5.934s, wall=5.956s
+    Session 14: prefill=  146.20 t/s, gen= 18.50 t/s, eval_count=50, total=5.934s, wall=5.952s
+    Session 15: prefill=  146.06 t/s, gen= 18.05 t/s, eval_count=50, total=5.933s, wall=5.946s
+    Session 16: prefill=  145.85 t/s, gen= 17.42 t/s, eval_count=50, total=5.933s, wall=5.951s
+    => Throughput total: gen=284.9 t/s, prefill=4130.6 t/s
+    => VRAM total=176240 MiB | Détail: {0: 43555, 1: 44071, 2: 44511, 3: 44103, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 2/3 (16 sessions simultanées) ---
+    Session 1: prefill=  145.92 t/s, gen= 17.53 t/s, eval_count=50, total=5.929s, wall=5.937s
+    Session 2: prefill= 1943.42 t/s, gen= 10.12 t/s, eval_count=50, total=5.810s, wall=5.814s
+    Session 3: prefill=  146.67 t/s, gen= 20.08 t/s, eval_count=50, total=5.926s, wall=5.945s
+    Session 4: prefill=  146.47 t/s, gen= 19.31 t/s, eval_count=50, total=5.924s, wall=5.932s
+    Session 5: prefill=  146.60 t/s, gen= 19.81 t/s, eval_count=50, total=5.924s, wall=5.940s
+    Session 6: prefill=  146.26 t/s, gen= 18.60 t/s, eval_count=50, total=5.924s, wall=5.940s
+    Session 7: prefill=  146.54 t/s, gen= 19.55 t/s, eval_count=50, total=5.924s, wall=5.934s
+    Session 8: prefill=  146.13 t/s, gen= 18.15 t/s, eval_count=50, total=5.921s, wall=5.931s
+    Session 9: prefill=  145.73 t/s, gen= 16.94 t/s, eval_count=50, total=5.921s, wall=5.940s
+    Session 10: prefill=  146.19 t/s, gen= 18.37 t/s, eval_count=50, total=5.921s, wall=5.940s
+    Session 11: prefill=  146.33 t/s, gen= 18.83 t/s, eval_count=50, total=5.919s, wall=5.940s
+    Session 12: prefill=  146.40 t/s, gen= 19.06 t/s, eval_count=50, total=5.916s, wall=5.922s
+    Session 13: prefill=  146.00 t/s, gen= 17.73 t/s, eval_count=50, total=5.916s, wall=5.930s
+    Session 14: prefill=  145.86 t/s, gen= 17.32 t/s, eval_count=50, total=5.916s, wall=5.924s
+    Session 15: prefill=  146.06 t/s, gen= 17.94 t/s, eval_count=50, total=5.916s, wall=5.929s
+    Session 16: prefill=  145.79 t/s, gen= 17.13 t/s, eval_count=50, total=5.915s, wall=5.932s
+    => Throughput total: gen=286.5 t/s, prefill=4136.4 t/s
+    => VRAM total=176240 MiB | Détail: {0: 43555, 1: 44071, 2: 44511, 3: 44103, 4: 0, 5: 0, 6: 0, 7: 0}
+
+  --- Run 3/3 (16 sessions simultanées) ---
+    Session 1: prefill=  146.37 t/s, gen= 19.16 t/s, eval_count=50, total=5.955s, wall=5.959s
+    Session 2: prefill= 1940.26 t/s, gen= 10.08 t/s, eval_count=50, total=5.836s, wall=5.840s
+    Session 3: prefill=  146.23 t/s, gen= 18.68 t/s, eval_count=50, total=5.955s, wall=5.966s
+    Session 4: prefill=  145.95 t/s, gen= 17.79 t/s, eval_count=50, total=5.953s, wall=5.967s
+    Session 5: prefill=  146.30 t/s, gen= 18.92 t/s, eval_count=50, total=5.952s, wall=5.961s
+    Session 6: prefill=  146.09 t/s, gen= 18.23 t/s, eval_count=50, total=5.951s, wall=5.966s
+    Session 7: prefill=  146.50 t/s, gen= 19.66 t/s, eval_count=50, total=5.950s, wall=5.971s
+    Session 8: prefill=  146.57 t/s, gen= 19.92 t/s, eval_count=50, total=5.950s, wall=5.957s
+    Session 9: prefill=  145.62 t/s, gen= 16.80 t/s, eval_count=50, total=5.948s, wall=5.967s
+    Session 10: prefill=  146.44 t/s, gen= 19.41 t/s, eval_count=50, total=5.946s, wall=5.965s
+    Session 11: prefill=  146.02 t/s, gen= 18.01 t/s, eval_count=50, total=5.946s, wall=5.954s
+    Session 12: prefill=  145.82 t/s, gen= 17.38 t/s, eval_count=50, total=5.946s, wall=5.962s
+    Session 13: prefill=  146.16 t/s, gen= 18.45 t/s, eval_count=50, total=5.943s, wall=5.955s
+    Session 14: prefill=  145.88 t/s, gen= 17.59 t/s, eval_count=50, total=5.943s, wall=5.957s
+    Session 15: prefill=  145.75 t/s, gen= 17.19 t/s, eval_count=50, total=5.940s, wall=5.963s
+    Session 16: prefill=  145.68 t/s, gen= 16.99 t/s, eval_count=50, total=5.938s, wall=5.947s
+    => Throughput total: gen=284.3 t/s, prefill=4131.6 t/s
+    => VRAM total=176248 MiB | Détail: {0: 43557, 1: 44073, 2: 44513, 3: 44105, 4: 0, 5: 0, 6: 0, 7: 0}
+
+
+======================================================================
+RÉSUMÉ CONCURRENCE 4 GPU spread
+======================================================================
+
+Sessions |  Gen/sess (t/s) |  Throughput gen |   Dégr. vs 1 sess |   VRAM total |   Wall (s)
+-----------------------------------------------------------------------------------------------
+       1 |            98.2 |            98.2 |                 — |        33306 |      0.821
+       2 |            44.4 |            88.8 |             54.8% |        35666 |      1.588
+       4 |            34.3 |           137.3 |             65.0% |        43466 |      2.283
+       8 |            24.7 |           197.7 |             74.8% |        71338 |      3.493
+      16 |            17.8 |           284.9 |             81.9% |       176248 |      5.967
+
+
+DÉTAIL PAR SESSION — TOUS LES RUNS
+======================================================================
+
+--- 1 session(s), Run 1 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1939.87 |      98.19 |         50 |      0.819 |      0.822
+  Throughput total: gen=98.2 t/s, prefill=1939.9 t/s
+  VRAM total: 33306 MiB
+
+--- 1 session(s), Run 2 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1941.55 |      98.19 |         50 |      0.818 |      0.821
+  Throughput total: gen=98.2 t/s, prefill=1941.5 t/s
+  VRAM total: 33306 MiB
+
+--- 1 session(s), Run 3 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1939.94 |      97.90 |         50 |      0.817 |      0.820
+  Throughput total: gen=97.9 t/s, prefill=1939.9 t/s
+  VRAM total: 33306 MiB
+
+--- 2 session(s), Run 1 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1944.57 |      41.45 |         50 |      1.565 |      1.569
+         2 |      1769.14 |      48.22 |         50 |      1.588 |      1.591
+  Throughput total: gen=89.7 t/s, prefill=3713.7 t/s
+  VRAM total: 35666 MiB
+
+--- 2 session(s), Run 2 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1947.18 |      40.97 |         50 |      1.562 |      1.566
+         2 |      1776.79 |      47.56 |         50 |      1.585 |      1.588
+  Throughput total: gen=88.5 t/s, prefill=3724.0 t/s
+  VRAM total: 35666 MiB
+
+--- 2 session(s), Run 3 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1944.10 |      41.08 |         50 |      1.560 |      1.563
+         2 |      1770.14 |      47.68 |         50 |      1.571 |      1.574
+  Throughput total: gen=88.8 t/s, prefill=3714.2 t/s
+  VRAM total: 35666 MiB
+
+--- 4 session(s), Run 1 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1934.04 |      27.68 |         50 |      2.227 |      2.231
+         2 |       698.35 |      37.44 |         50 |      2.280 |      2.286
+         3 |       695.44 |      35.65 |         50 |      2.278 |      2.283
+         4 |       696.92 |      36.52 |         50 |      2.278 |      2.281
+  Throughput total: gen=137.3 t/s, prefill=4024.8 t/s
+  VRAM total: 43458 MiB
+
+--- 4 session(s), Run 2 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1053.87 |      29.70 |         50 |      2.236 |      2.242
+         2 |      1057.46 |      30.29 |         50 |      2.236 |      2.239
+         3 |       997.35 |      36.78 |         50 |      2.278 |      2.282
+         4 |       994.35 |      35.91 |         50 |      2.278 |      2.283
+  Throughput total: gen=132.7 t/s, prefill=4103.0 t/s
+  VRAM total: 43466 MiB
+
+--- 4 session(s), Run 3 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |      1940.55 |      28.19 |         50 |      2.194 |      2.198
+         2 |       703.95 |      38.30 |         50 |      2.243 |      2.251
+         3 |       702.44 |      37.34 |         50 |      2.243 |      2.249
+         4 |       700.94 |      36.44 |         50 |      2.243 |      2.246
+  Throughput total: gen=140.3 t/s, prefill=4047.9 t/s
+  VRAM total: 43466 MiB
+
+--- 8 session(s), Run 1 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |       369.34 |      26.05 |         50 |      3.502 |      3.509
+         2 |       371.06 |      28.04 |         50 |      3.502 |      3.510
+         3 |      1062.19 |      18.36 |         50 |      3.427 |      3.435
+         4 |      1065.73 |      18.59 |         50 |      3.428 |      3.433
+         5 |       370.65 |      27.52 |         50 |      3.496 |      3.504
+         6 |       368.92 |      25.60 |         50 |      3.497 |      3.501
+         7 |       369.77 |      26.52 |         50 |      3.496 |      3.505
+         8 |       370.20 |      27.01 |         50 |      3.496 |      3.506
+  Throughput total: gen=197.7 t/s, prefill=4347.9 t/s
+  VRAM total: 71322 MiB
+
+--- 8 session(s), Run 2 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |       731.00 |      19.53 |         50 |      3.423 |      3.429
+         2 |       732.69 |      19.79 |         50 |      3.423 |      3.427
+         3 |       441.32 |      25.68 |         50 |      3.488 |      3.492
+         4 |       443.12 |      27.08 |         50 |      3.487 |      3.493
+         5 |       729.30 |      19.27 |         50 |      3.420 |      3.427
+         6 |       443.68 |      27.58 |         50 |      3.484 |      3.488
+         7 |       442.53 |      26.59 |         50 |      3.484 |      3.491
+         8 |       441.90 |      26.13 |         50 |      3.484 |      3.491
+  Throughput total: gen=191.7 t/s, prefill=4405.5 t/s
+  VRAM total: 71330 MiB
+
+--- 8 session(s), Run 3 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |       371.70 |      26.29 |         50 |      3.480 |      3.489
+         2 |      1060.86 |      18.50 |         50 |      3.407 |      3.413
+         3 |       373.36 |      28.26 |         50 |      3.477 |      3.484
+         4 |      1064.62 |      18.74 |         50 |      3.405 |      3.409
+         5 |       372.97 |      27.74 |         50 |      3.474 |      3.480
+         6 |       372.54 |      27.24 |         50 |      3.474 |      3.482
+         7 |       372.12 |      26.75 |         50 |      3.474 |      3.484
+         8 |       371.29 |      25.82 |         50 |      3.474 |      3.478
+  Throughput total: gen=199.3 t/s, prefill=4359.5 t/s
+  VRAM total: 71338 MiB
+
+--- 16 session(s), Run 1 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |       145.72 |      17.02 |         50 |      5.947 |      5.967
+         2 |       145.92 |      17.63 |         50 |      5.947 |      5.962
+         3 |       146.55 |      19.71 |         50 |      5.945 |      5.956
+         4 |       146.61 |      19.98 |         50 |      5.942 |      5.955
+         5 |       146.13 |      18.27 |         50 |      5.940 |      5.960
+         6 |       145.99 |      17.84 |         50 |      5.940 |      5.946
+         7 |       146.35 |      18.97 |         50 |      5.940 |      5.953
+         8 |       146.48 |      19.45 |         50 |      5.940 |      5.947
+         9 |       146.41 |      19.20 |         50 |      5.938 |      5.947
+        10 |      1938.59 |      10.09 |         50 |      5.819 |      5.823
+        11 |       146.27 |      18.73 |         50 |      5.936 |      5.942
+        12 |       145.78 |      17.22 |         50 |      5.934 |      5.950
+        13 |       145.65 |      16.83 |         50 |      5.934 |      5.956
+        14 |       146.20 |      18.50 |         50 |      5.934 |      5.952
+        15 |       146.06 |      18.05 |         50 |      5.933 |      5.946
+        16 |       145.85 |      17.42 |         50 |      5.933 |      5.951
+  Throughput total: gen=284.9 t/s, prefill=4130.6 t/s
+  VRAM total: 176240 MiB
+
+--- 16 session(s), Run 2 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |       145.92 |      17.53 |         50 |      5.929 |      5.937
+         2 |      1943.42 |      10.12 |         50 |      5.810 |      5.814
+         3 |       146.67 |      20.08 |         50 |      5.926 |      5.945
+         4 |       146.47 |      19.31 |         50 |      5.924 |      5.932
+         5 |       146.60 |      19.81 |         50 |      5.924 |      5.940
+         6 |       146.26 |      18.60 |         50 |      5.924 |      5.940
+         7 |       146.54 |      19.55 |         50 |      5.924 |      5.934
+         8 |       146.13 |      18.15 |         50 |      5.921 |      5.931
+         9 |       145.73 |      16.94 |         50 |      5.921 |      5.940
+        10 |       146.19 |      18.37 |         50 |      5.921 |      5.940
+        11 |       146.33 |      18.83 |         50 |      5.919 |      5.940
+        12 |       146.40 |      19.06 |         50 |      5.916 |      5.922
+        13 |       146.00 |      17.73 |         50 |      5.916 |      5.930
+        14 |       145.86 |      17.32 |         50 |      5.916 |      5.924
+        15 |       146.06 |      17.94 |         50 |      5.916 |      5.929
+        16 |       145.79 |      17.13 |         50 |      5.915 |      5.932
+  Throughput total: gen=286.5 t/s, prefill=4136.4 t/s
+  VRAM total: 176240 MiB
+
+--- 16 session(s), Run 3 ---
+   Session |  Prefill t/s |    Gen t/s | Tokens gen |  Total (s) |   Wall (s)
+  ---------------------------------------------------------------------------
+         1 |       146.37 |      19.16 |         50 |      5.955 |      5.959
+         2 |      1940.26 |      10.08 |         50 |      5.836 |      5.840
+         3 |       146.23 |      18.68 |         50 |      5.955 |      5.966
+         4 |       145.95 |      17.79 |         50 |      5.953 |      5.967
+         5 |       146.30 |      18.92 |         50 |      5.952 |      5.961
+         6 |       146.09 |      18.23 |         50 |      5.951 |      5.966
+         7 |       146.50 |      19.66 |         50 |      5.950 |      5.971
+         8 |       146.57 |      19.92 |         50 |      5.950 |      5.957
+         9 |       145.62 |      16.80 |         50 |      5.948 |      5.967
+        10 |       146.44 |      19.41 |         50 |      5.946 |      5.965
+        11 |       146.02 |      18.01 |         50 |      5.946 |      5.954
+        12 |       145.82 |      17.38 |         50 |      5.946 |      5.962
+        13 |       146.16 |      18.45 |         50 |      5.943 |      5.955
+        14 |       145.88 |      17.59 |         50 |      5.943 |      5.957
+        15 |       145.75 |      17.19 |         50 |      5.940 |      5.963
+        16 |       145.68 |      16.99 |         50 |      5.938 |      5.947
+  Throughput total: gen=284.3 t/s, prefill=4131.6 t/s
+  VRAM total: 176248 MiB
+
+
+Génération du rapport Markdown...
+Rapport sauvé : /root/small_ollama/H100/phase6_4gpu_spread_rapport.md
+Données JSON : /root/small_ollama/H100/phase6_spread_results/4gpu/
+
+Terminé — 4 GPU spread.

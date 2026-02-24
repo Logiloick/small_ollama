@@ -1,0 +1,134 @@
+[
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2686.0,
+    "gen_tps": 105.43,
+    "ttft_s": 0.21,
+    "total_s": 0.73,
+    "label": "KV cache f16 (d\u00e9faut)",
+    "prompt_label": "Prompt moyen (~500 tokens)",
+    "vram": "0, 20313"
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 2849.48,
+    "gen_tps": 104.67,
+    "ttft_s": 2.01,
+    "total_s": 2.55,
+    "label": "KV cache f16 (d\u00e9faut)",
+    "prompt_label": "Grand prompt (~8000 tokens)",
+    "vram": "0, 20315"
+  },
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2702.67,
+    "gen_tps": 108.94,
+    "ttft_s": 0.21,
+    "total_s": 0.71,
+    "label": "KV cache q8_0",
+    "prompt_label": "Prompt moyen (~500 tokens)",
+    "vram": "0, 20315"
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 2856.09,
+    "gen_tps": 107.92,
+    "ttft_s": 2.01,
+    "total_s": 2.54,
+    "label": "KV cache q8_0",
+    "prompt_label": "Grand prompt (~8000 tokens)",
+    "vram": "0, 20315"
+  },
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2697.94,
+    "gen_tps": 107.57,
+    "ttft_s": 0.21,
+    "total_s": 0.72,
+    "label": "KV cache q4_0",
+    "prompt_label": "Prompt moyen (~500 tokens)",
+    "vram": "0, 20315"
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 2854.19,
+    "gen_tps": 106.7,
+    "ttft_s": 2.01,
+    "total_s": 2.54,
+    "label": "KV cache q4_0",
+    "prompt_label": "Grand prompt (~8000 tokens)",
+    "vram": "0, 20315"
+  },
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2705.33,
+    "gen_tps": 108.39,
+    "ttft_s": 0.21,
+    "total_s": 0.71,
+    "label": "KV cache f16 + Flash Attention",
+    "prompt_label": "Prompt moyen (~500 tokens)",
+    "vram": "0, 20315"
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 2854.36,
+    "gen_tps": 107.43,
+    "ttft_s": 2.0,
+    "total_s": 2.54,
+    "label": "KV cache f16 + Flash Attention",
+    "prompt_label": "Grand prompt (~8000 tokens)",
+    "vram": "0, 20317"
+  },
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2673.66,
+    "gen_tps": 104.51,
+    "ttft_s": 0.21,
+    "total_s": 0.73,
+    "label": "KV cache q8_0 + Flash Attention",
+    "prompt_label": "Prompt moyen (~500 tokens)",
+    "vram": "0, 20203"
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 2845.05,
+    "gen_tps": 103.47,
+    "ttft_s": 2.01,
+    "total_s": 2.56,
+    "label": "KV cache q8_0 + Flash Attention",
+    "prompt_label": "Grand prompt (~8000 tokens)",
+    "vram": "0, 20203"
+  },
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2685.8,
+    "gen_tps": 104.97,
+    "ttft_s": 0.22,
+    "total_s": 0.73,
+    "label": "KV cache q4_0 + Flash Attention",
+    "prompt_label": "Prompt moyen (~500 tokens)",
+    "vram": "0, 20075"
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 2846.22,
+    "gen_tps": 103.67,
+    "ttft_s": 2.01,
+    "total_s": 2.56,
+    "label": "KV cache q4_0 + Flash Attention",
+    "prompt_label": "Grand prompt (~8000 tokens)",
+    "vram": "0, 20075"
+  }
+]

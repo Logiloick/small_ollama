@@ -1,0 +1,245 @@
+{
+  "baseline": {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 2690.59,
+    "gen_tps": 105.3,
+    "ttft_s": 0.22,
+    "total_s": 0.73,
+    "load_duration_s": 0.07,
+    "label": "baseline (num_ctx=32768, d\u00e9faut)",
+    "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+  },
+  "num_ctx": [
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2684.6,
+      "gen_tps": 104.76,
+      "ttft_s": 0.21,
+      "total_s": 0.73,
+      "load_duration_s": 0.07,
+      "label": "num_ctx=2048",
+      "vram": "0, 19831\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2700.77,
+      "gen_tps": 107.03,
+      "ttft_s": 0.21,
+      "total_s": 0.72,
+      "load_duration_s": 0.08,
+      "label": "num_ctx=4096",
+      "vram": "0, 19743\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2688.06,
+      "gen_tps": 107.48,
+      "ttft_s": 0.21,
+      "total_s": 0.71,
+      "load_duration_s": 0.07,
+      "label": "num_ctx=8192",
+      "vram": "0, 19807\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2689.36,
+      "gen_tps": 105.19,
+      "ttft_s": 0.22,
+      "total_s": 0.73,
+      "load_duration_s": 0.08,
+      "label": "num_ctx=16384",
+      "vram": "0, 20059\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2701.67,
+      "gen_tps": 108.14,
+      "ttft_s": 0.22,
+      "total_s": 0.72,
+      "load_duration_s": 0.08,
+      "label": "num_ctx=32768",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    }
+  ],
+  "num_batch": [
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 1617.05,
+      "gen_tps": 107.59,
+      "ttft_s": 0.31,
+      "total_s": 0.81,
+      "load_duration_s": 0.07,
+      "label": "num_batch=128",
+      "vram": "0, 20057\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2019.72,
+      "gen_tps": 106.48,
+      "ttft_s": 0.26,
+      "total_s": 0.77,
+      "load_duration_s": 0.08,
+      "label": "num_batch=256",
+      "vram": "0, 20143\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2687.28,
+      "gen_tps": 104.65,
+      "ttft_s": 0.21,
+      "total_s": 0.73,
+      "load_duration_s": 0.07,
+      "label": "num_batch=512",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2694.35,
+      "gen_tps": 107.68,
+      "ttft_s": 0.22,
+      "total_s": 0.72,
+      "load_duration_s": 0.08,
+      "label": "num_batch=1024",
+      "vram": "0, 20661\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    }
+  ],
+  "num_gpu": [
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 55.17,
+      "gen_tps": 2.28,
+      "ttft_s": 6.92,
+      "total_s": 27.87,
+      "load_duration_s": 0.08,
+      "label": "num_gpu=0 (CPU only)",
+      "vram": "0, 0\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 369.71,
+      "gen_tps": 0.84,
+      "ttft_s": 1.1,
+      "total_s": 60.5,
+      "load_duration_s": 0.08,
+      "label": "num_gpu=32 (~50%)",
+      "vram": "0, 16397\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2674.8,
+      "gen_tps": 105.3,
+      "ttft_s": 0.22,
+      "total_s": 0.73,
+      "load_duration_s": 0.08,
+      "label": "num_gpu=999 (100% GPU)",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    }
+  ],
+  "use_mmap": [
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2682.35,
+      "gen_tps": 108.3,
+      "ttft_s": 0.22,
+      "total_s": 0.72,
+      "load_duration_s": 0.08,
+      "label": "use_mmap=True",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2685.3,
+      "gen_tps": 104.89,
+      "ttft_s": 0.22,
+      "total_s": 0.73,
+      "load_duration_s": 0.08,
+      "label": "use_mmap=False",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    }
+  ],
+  "num_thread": [
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2686.94,
+      "gen_tps": 108.84,
+      "ttft_s": 0.22,
+      "total_s": 0.71,
+      "load_duration_s": 0.08,
+      "label": "num_thread=auto",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2692.86,
+      "gen_tps": 105.73,
+      "ttft_s": 0.22,
+      "total_s": 0.73,
+      "load_duration_s": 0.08,
+      "label": "num_thread=32 (N/2)",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 50,
+      "prefill_tps": 2673.24,
+      "gen_tps": 105.27,
+      "ttft_s": 0.22,
+      "total_s": 0.73,
+      "load_duration_s": 0.08,
+      "label": "num_thread=64 (N)",
+      "vram": "0, 20313\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    }
+  ],
+  "long_generation": [
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 316,
+      "prefill_tps": 2705.9,
+      "gen_tps": 106.67,
+      "ttft_s": 0.22,
+      "total_s": 3.39,
+      "load_duration_s": 0.08,
+      "label": "long_gen num_ctx=4096",
+      "vram": "0, 19743\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 331,
+      "prefill_tps": 2691.85,
+      "gen_tps": 104.73,
+      "ttft_s": 0.22,
+      "total_s": 3.59,
+      "load_duration_s": 0.08,
+      "label": "long_gen num_ctx=8192",
+      "vram": "0, 19807\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    },
+    {
+      "prompt_eval_count": 377,
+      "eval_count": 297,
+      "prefill_tps": 2687.51,
+      "gen_tps": 103.33,
+      "ttft_s": 0.21,
+      "total_s": 3.28,
+      "load_duration_s": 0.07,
+      "label": "long_gen num_ctx=32768",
+      "vram": "0, 20315\n1, 0\n2, 0\n3, 0\n4, 0\n5, 0\n6, 0\n7, 0"
+    }
+  ]
+}

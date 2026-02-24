@@ -1,0 +1,1272 @@
+{
+  "1": [
+    {
+      "run": 1,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1939.87,
+          "gen_tps": 98.19,
+          "ttft_s": 0.271,
+          "total_s": 0.819,
+          "wall_time_s": 0.822
+        }
+      ],
+      "num_valid": 1,
+      "num_errors": 0,
+      "total_throughput_gen": 98.19,
+      "total_throughput_prefill": 1939.87,
+      "avg_gen_per_session": 98.19,
+      "max_wall_time": 0.822,
+      "vram_total_mib": 33306,
+      "vram_per_gpu": {
+        "0": 6021,
+        "1": 8933,
+        "2": 9311,
+        "3": 9041,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 2,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1941.55,
+          "gen_tps": 98.19,
+          "ttft_s": 0.272,
+          "total_s": 0.818,
+          "wall_time_s": 0.821
+        }
+      ],
+      "num_valid": 1,
+      "num_errors": 0,
+      "total_throughput_gen": 98.19,
+      "total_throughput_prefill": 1941.55,
+      "avg_gen_per_session": 98.19,
+      "max_wall_time": 0.821,
+      "vram_total_mib": 33306,
+      "vram_per_gpu": {
+        "0": 6021,
+        "1": 8933,
+        "2": 9311,
+        "3": 9041,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 3,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1939.94,
+          "gen_tps": 97.9,
+          "ttft_s": 0.268,
+          "total_s": 0.817,
+          "wall_time_s": 0.82
+        }
+      ],
+      "num_valid": 1,
+      "num_errors": 0,
+      "total_throughput_gen": 97.9,
+      "total_throughput_prefill": 1939.94,
+      "avg_gen_per_session": 97.9,
+      "max_wall_time": 0.82,
+      "vram_total_mib": 33306,
+      "vram_per_gpu": {
+        "0": 6021,
+        "1": 8933,
+        "2": 9311,
+        "3": 9041,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    }
+  ],
+  "2": [
+    {
+      "run": 1,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1944.57,
+          "gen_tps": 41.45,
+          "ttft_s": 0.285,
+          "total_s": 1.565,
+          "wall_time_s": 1.569
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1769.14,
+          "gen_tps": 48.22,
+          "ttft_s": 0.303,
+          "total_s": 1.588,
+          "wall_time_s": 1.591
+        }
+      ],
+      "num_valid": 2,
+      "num_errors": 0,
+      "total_throughput_gen": 89.67,
+      "total_throughput_prefill": 3713.71,
+      "avg_gen_per_session": 44.84,
+      "max_wall_time": 1.591,
+      "vram_total_mib": 35666,
+      "vram_per_gpu": {
+        "0": 6731,
+        "1": 9483,
+        "2": 9865,
+        "3": 9587,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 2,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1947.18,
+          "gen_tps": 40.97,
+          "ttft_s": 0.268,
+          "total_s": 1.562,
+          "wall_time_s": 1.566
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1776.79,
+          "gen_tps": 47.56,
+          "ttft_s": 0.287,
+          "total_s": 1.585,
+          "wall_time_s": 1.588
+        }
+      ],
+      "num_valid": 2,
+      "num_errors": 0,
+      "total_throughput_gen": 88.53,
+      "total_throughput_prefill": 3723.97,
+      "avg_gen_per_session": 44.27,
+      "max_wall_time": 1.588,
+      "vram_total_mib": 35666,
+      "vram_per_gpu": {
+        "0": 6731,
+        "1": 9483,
+        "2": 9865,
+        "3": 9587,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 3,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1944.1,
+          "gen_tps": 41.08,
+          "ttft_s": 0.271,
+          "total_s": 1.56,
+          "wall_time_s": 1.563
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1770.14,
+          "gen_tps": 47.68,
+          "ttft_s": 0.29,
+          "total_s": 1.571,
+          "wall_time_s": 1.574
+        }
+      ],
+      "num_valid": 2,
+      "num_errors": 0,
+      "total_throughput_gen": 88.76,
+      "total_throughput_prefill": 3714.24,
+      "avg_gen_per_session": 44.38,
+      "max_wall_time": 1.574,
+      "vram_total_mib": 35666,
+      "vram_per_gpu": {
+        "0": 6731,
+        "1": 9483,
+        "2": 9865,
+        "3": 9587,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    }
+  ],
+  "4": [
+    {
+      "run": 1,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1934.04,
+          "gen_tps": 27.68,
+          "ttft_s": 0.279,
+          "total_s": 2.227,
+          "wall_time_s": 2.231
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 698.35,
+          "gen_tps": 37.44,
+          "ttft_s": 0.624,
+          "total_s": 2.28,
+          "wall_time_s": 2.286
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 695.44,
+          "gen_tps": 35.65,
+          "ttft_s": 0.625,
+          "total_s": 2.278,
+          "wall_time_s": 2.283
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 696.92,
+          "gen_tps": 36.52,
+          "ttft_s": 0.624,
+          "total_s": 2.278,
+          "wall_time_s": 2.281
+        }
+      ],
+      "num_valid": 4,
+      "num_errors": 0,
+      "total_throughput_gen": 137.29,
+      "total_throughput_prefill": 4024.75,
+      "avg_gen_per_session": 34.32,
+      "max_wall_time": 2.286,
+      "vram_total_mib": 43458,
+      "vram_per_gpu": {
+        "0": 8919,
+        "1": 11351,
+        "2": 11741,
+        "3": 11447,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 2,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1053.87,
+          "gen_tps": 29.7,
+          "ttft_s": 0.445,
+          "total_s": 2.236,
+          "wall_time_s": 2.242
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1057.46,
+          "gen_tps": 30.29,
+          "ttft_s": 0.442,
+          "total_s": 2.236,
+          "wall_time_s": 2.239
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 997.35,
+          "gen_tps": 36.78,
+          "ttft_s": 0.465,
+          "total_s": 2.278,
+          "wall_time_s": 2.282
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 994.35,
+          "gen_tps": 35.91,
+          "ttft_s": 0.467,
+          "total_s": 2.278,
+          "wall_time_s": 2.283
+        }
+      ],
+      "num_valid": 4,
+      "num_errors": 0,
+      "total_throughput_gen": 132.68,
+      "total_throughput_prefill": 4103.03,
+      "avg_gen_per_session": 33.17,
+      "max_wall_time": 2.283,
+      "vram_total_mib": 43466,
+      "vram_per_gpu": {
+        "0": 8921,
+        "1": 11353,
+        "2": 11743,
+        "3": 11449,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 3,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1940.55,
+          "gen_tps": 28.19,
+          "ttft_s": 0.28,
+          "total_s": 2.194,
+          "wall_time_s": 2.198
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 703.95,
+          "gen_tps": 38.3,
+          "ttft_s": 0.622,
+          "total_s": 2.243,
+          "wall_time_s": 2.251
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 702.44,
+          "gen_tps": 37.34,
+          "ttft_s": 0.625,
+          "total_s": 2.243,
+          "wall_time_s": 2.249
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 700.94,
+          "gen_tps": 36.44,
+          "ttft_s": 0.627,
+          "total_s": 2.243,
+          "wall_time_s": 2.246
+        }
+      ],
+      "num_valid": 4,
+      "num_errors": 0,
+      "total_throughput_gen": 140.27,
+      "total_throughput_prefill": 4047.88,
+      "avg_gen_per_session": 35.07,
+      "max_wall_time": 2.251,
+      "vram_total_mib": 43466,
+      "vram_per_gpu": {
+        "0": 8921,
+        "1": 11353,
+        "2": 11743,
+        "3": 11449,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    }
+  ],
+  "8": [
+    {
+      "run": 1,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 369.34,
+          "gen_tps": 26.05,
+          "ttft_s": 1.131,
+          "total_s": 3.502,
+          "wall_time_s": 3.509
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 371.06,
+          "gen_tps": 28.04,
+          "ttft_s": 1.12,
+          "total_s": 3.502,
+          "wall_time_s": 3.51
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1062.19,
+          "gen_tps": 18.36,
+          "ttft_s": 0.455,
+          "total_s": 3.427,
+          "wall_time_s": 3.435
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1065.73,
+          "gen_tps": 18.59,
+          "ttft_s": 0.454,
+          "total_s": 3.428,
+          "wall_time_s": 3.433
+        },
+        {
+          "session_id": 5,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 370.65,
+          "gen_tps": 27.52,
+          "ttft_s": 1.118,
+          "total_s": 3.496,
+          "wall_time_s": 3.504
+        },
+        {
+          "session_id": 6,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 368.92,
+          "gen_tps": 25.6,
+          "ttft_s": 1.136,
+          "total_s": 3.497,
+          "wall_time_s": 3.501
+        },
+        {
+          "session_id": 7,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 369.77,
+          "gen_tps": 26.52,
+          "ttft_s": 1.121,
+          "total_s": 3.496,
+          "wall_time_s": 3.505
+        },
+        {
+          "session_id": 8,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 370.2,
+          "gen_tps": 27.01,
+          "ttft_s": 1.119,
+          "total_s": 3.496,
+          "wall_time_s": 3.506
+        }
+      ],
+      "num_valid": 8,
+      "num_errors": 0,
+      "total_throughput_gen": 197.69,
+      "total_throughput_prefill": 4347.86,
+      "avg_gen_per_session": 24.71,
+      "max_wall_time": 3.51,
+      "vram_total_mib": 71322,
+      "vram_per_gpu": {
+        "0": 16365,
+        "1": 18157,
+        "2": 18563,
+        "3": 18237,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 2,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 731.0,
+          "gen_tps": 19.53,
+          "ttft_s": 0.611,
+          "total_s": 3.423,
+          "wall_time_s": 3.429
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 732.69,
+          "gen_tps": 19.79,
+          "ttft_s": 0.609,
+          "total_s": 3.423,
+          "wall_time_s": 3.427
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 441.32,
+          "gen_tps": 25.68,
+          "ttft_s": 0.961,
+          "total_s": 3.488,
+          "wall_time_s": 3.492
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 443.12,
+          "gen_tps": 27.08,
+          "ttft_s": 0.951,
+          "total_s": 3.487,
+          "wall_time_s": 3.493
+        },
+        {
+          "session_id": 5,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 729.3,
+          "gen_tps": 19.27,
+          "ttft_s": 0.61,
+          "total_s": 3.42,
+          "wall_time_s": 3.427
+        },
+        {
+          "session_id": 6,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 443.68,
+          "gen_tps": 27.58,
+          "ttft_s": 0.947,
+          "total_s": 3.484,
+          "wall_time_s": 3.488
+        },
+        {
+          "session_id": 7,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 442.53,
+          "gen_tps": 26.59,
+          "ttft_s": 0.95,
+          "total_s": 3.484,
+          "wall_time_s": 3.491
+        },
+        {
+          "session_id": 8,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 441.9,
+          "gen_tps": 26.13,
+          "ttft_s": 0.952,
+          "total_s": 3.484,
+          "wall_time_s": 3.491
+        }
+      ],
+      "num_valid": 8,
+      "num_errors": 0,
+      "total_throughput_gen": 191.65,
+      "total_throughput_prefill": 4405.54,
+      "avg_gen_per_session": 23.96,
+      "max_wall_time": 3.493,
+      "vram_total_mib": 71330,
+      "vram_per_gpu": {
+        "0": 16367,
+        "1": 18159,
+        "2": 18565,
+        "3": 18239,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 3,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 371.7,
+          "gen_tps": 26.29,
+          "ttft_s": 1.118,
+          "total_s": 3.48,
+          "wall_time_s": 3.489
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1060.86,
+          "gen_tps": 18.5,
+          "ttft_s": 0.456,
+          "total_s": 3.407,
+          "wall_time_s": 3.413
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 373.36,
+          "gen_tps": 28.26,
+          "ttft_s": 1.109,
+          "total_s": 3.477,
+          "wall_time_s": 3.484
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1064.62,
+          "gen_tps": 18.74,
+          "ttft_s": 0.452,
+          "total_s": 3.405,
+          "wall_time_s": 3.409
+        },
+        {
+          "session_id": 5,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 372.97,
+          "gen_tps": 27.74,
+          "ttft_s": 1.109,
+          "total_s": 3.474,
+          "wall_time_s": 3.48
+        },
+        {
+          "session_id": 6,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 372.54,
+          "gen_tps": 27.24,
+          "ttft_s": 1.109,
+          "total_s": 3.474,
+          "wall_time_s": 3.482
+        },
+        {
+          "session_id": 7,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 372.12,
+          "gen_tps": 26.75,
+          "ttft_s": 1.111,
+          "total_s": 3.474,
+          "wall_time_s": 3.484
+        },
+        {
+          "session_id": 8,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 371.29,
+          "gen_tps": 25.82,
+          "ttft_s": 1.115,
+          "total_s": 3.474,
+          "wall_time_s": 3.478
+        }
+      ],
+      "num_valid": 8,
+      "num_errors": 0,
+      "total_throughput_gen": 199.34,
+      "total_throughput_prefill": 4359.46,
+      "avg_gen_per_session": 24.92,
+      "max_wall_time": 3.489,
+      "vram_total_mib": 71338,
+      "vram_per_gpu": {
+        "0": 16369,
+        "1": 18161,
+        "2": 18567,
+        "3": 18241,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    }
+  ],
+  "16": [
+    {
+      "run": 1,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.72,
+          "gen_tps": 17.02,
+          "ttft_s": 2.735,
+          "total_s": 5.947,
+          "wall_time_s": 5.967
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.92,
+          "gen_tps": 17.63,
+          "ttft_s": 2.719,
+          "total_s": 5.947,
+          "wall_time_s": 5.962
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.55,
+          "gen_tps": 19.71,
+          "ttft_s": 2.7,
+          "total_s": 5.945,
+          "wall_time_s": 5.956
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.61,
+          "gen_tps": 19.98,
+          "ttft_s": 2.695,
+          "total_s": 5.942,
+          "wall_time_s": 5.955
+        },
+        {
+          "session_id": 5,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.13,
+          "gen_tps": 18.27,
+          "ttft_s": 2.708,
+          "total_s": 5.94,
+          "wall_time_s": 5.96
+        },
+        {
+          "session_id": 6,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.99,
+          "gen_tps": 17.84,
+          "ttft_s": 2.71,
+          "total_s": 5.94,
+          "wall_time_s": 5.946
+        },
+        {
+          "session_id": 7,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.35,
+          "gen_tps": 18.97,
+          "ttft_s": 2.703,
+          "total_s": 5.94,
+          "wall_time_s": 5.953
+        },
+        {
+          "session_id": 8,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.48,
+          "gen_tps": 19.45,
+          "ttft_s": 2.697,
+          "total_s": 5.94,
+          "wall_time_s": 5.947
+        },
+        {
+          "session_id": 9,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.41,
+          "gen_tps": 19.2,
+          "ttft_s": 2.699,
+          "total_s": 5.938,
+          "wall_time_s": 5.947
+        },
+        {
+          "session_id": 10,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1938.59,
+          "gen_tps": 10.09,
+          "ttft_s": 0.312,
+          "total_s": 5.819,
+          "wall_time_s": 5.823
+        },
+        {
+          "session_id": 11,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.27,
+          "gen_tps": 18.73,
+          "ttft_s": 2.7,
+          "total_s": 5.936,
+          "wall_time_s": 5.942
+        },
+        {
+          "session_id": 12,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.78,
+          "gen_tps": 17.22,
+          "ttft_s": 2.72,
+          "total_s": 5.934,
+          "wall_time_s": 5.95
+        },
+        {
+          "session_id": 13,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.65,
+          "gen_tps": 16.83,
+          "ttft_s": 2.731,
+          "total_s": 5.934,
+          "wall_time_s": 5.956
+        },
+        {
+          "session_id": 14,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.2,
+          "gen_tps": 18.5,
+          "ttft_s": 2.706,
+          "total_s": 5.934,
+          "wall_time_s": 5.952
+        },
+        {
+          "session_id": 15,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.06,
+          "gen_tps": 18.05,
+          "ttft_s": 2.701,
+          "total_s": 5.933,
+          "wall_time_s": 5.946
+        },
+        {
+          "session_id": 16,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.85,
+          "gen_tps": 17.42,
+          "ttft_s": 2.71,
+          "total_s": 5.933,
+          "wall_time_s": 5.951
+        }
+      ],
+      "num_valid": 16,
+      "num_errors": 0,
+      "total_throughput_gen": 284.91,
+      "total_throughput_prefill": 4130.56,
+      "avg_gen_per_session": 17.81,
+      "max_wall_time": 5.967,
+      "vram_total_mib": 176240,
+      "vram_per_gpu": {
+        "0": 43555,
+        "1": 44071,
+        "2": 44511,
+        "3": 44103,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 2,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.92,
+          "gen_tps": 17.53,
+          "ttft_s": 2.723,
+          "total_s": 5.929,
+          "wall_time_s": 5.937
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1943.42,
+          "gen_tps": 10.12,
+          "ttft_s": 0.311,
+          "total_s": 5.81,
+          "wall_time_s": 5.814
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.67,
+          "gen_tps": 20.08,
+          "ttft_s": 2.687,
+          "total_s": 5.926,
+          "wall_time_s": 5.945
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.47,
+          "gen_tps": 19.31,
+          "ttft_s": 2.701,
+          "total_s": 5.924,
+          "wall_time_s": 5.932
+        },
+        {
+          "session_id": 5,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.6,
+          "gen_tps": 19.81,
+          "ttft_s": 2.694,
+          "total_s": 5.924,
+          "wall_time_s": 5.94
+        },
+        {
+          "session_id": 6,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.26,
+          "gen_tps": 18.6,
+          "ttft_s": 2.708,
+          "total_s": 5.924,
+          "wall_time_s": 5.94
+        },
+        {
+          "session_id": 7,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.54,
+          "gen_tps": 19.55,
+          "ttft_s": 2.699,
+          "total_s": 5.924,
+          "wall_time_s": 5.934
+        },
+        {
+          "session_id": 8,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.13,
+          "gen_tps": 18.15,
+          "ttft_s": 2.71,
+          "total_s": 5.921,
+          "wall_time_s": 5.931
+        },
+        {
+          "session_id": 9,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.73,
+          "gen_tps": 16.94,
+          "ttft_s": 2.735,
+          "total_s": 5.921,
+          "wall_time_s": 5.94
+        },
+        {
+          "session_id": 10,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.19,
+          "gen_tps": 18.37,
+          "ttft_s": 2.706,
+          "total_s": 5.921,
+          "wall_time_s": 5.94
+        },
+        {
+          "session_id": 11,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.33,
+          "gen_tps": 18.83,
+          "ttft_s": 2.701,
+          "total_s": 5.919,
+          "wall_time_s": 5.94
+        },
+        {
+          "session_id": 12,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.4,
+          "gen_tps": 19.06,
+          "ttft_s": 2.695,
+          "total_s": 5.916,
+          "wall_time_s": 5.922
+        },
+        {
+          "session_id": 13,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.0,
+          "gen_tps": 17.73,
+          "ttft_s": 2.708,
+          "total_s": 5.916,
+          "wall_time_s": 5.93
+        },
+        {
+          "session_id": 14,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.86,
+          "gen_tps": 17.32,
+          "ttft_s": 2.712,
+          "total_s": 5.916,
+          "wall_time_s": 5.924
+        },
+        {
+          "session_id": 15,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.06,
+          "gen_tps": 17.94,
+          "ttft_s": 2.707,
+          "total_s": 5.916,
+          "wall_time_s": 5.929
+        },
+        {
+          "session_id": 16,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.79,
+          "gen_tps": 17.13,
+          "ttft_s": 2.714,
+          "total_s": 5.915,
+          "wall_time_s": 5.932
+        }
+      ],
+      "num_valid": 16,
+      "num_errors": 0,
+      "total_throughput_gen": 286.47,
+      "total_throughput_prefill": 4136.37,
+      "avg_gen_per_session": 17.9,
+      "max_wall_time": 5.945,
+      "vram_total_mib": 176240,
+      "vram_per_gpu": {
+        "0": 43555,
+        "1": 44071,
+        "2": 44511,
+        "3": 44103,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "run": 3,
+      "sessions": [
+        {
+          "session_id": 1,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.37,
+          "gen_tps": 19.16,
+          "ttft_s": 2.709,
+          "total_s": 5.955,
+          "wall_time_s": 5.959
+        },
+        {
+          "session_id": 2,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 1940.26,
+          "gen_tps": 10.08,
+          "ttft_s": 0.319,
+          "total_s": 5.836,
+          "wall_time_s": 5.84
+        },
+        {
+          "session_id": 3,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.23,
+          "gen_tps": 18.68,
+          "ttft_s": 2.717,
+          "total_s": 5.955,
+          "wall_time_s": 5.966
+        },
+        {
+          "session_id": 4,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.95,
+          "gen_tps": 17.79,
+          "ttft_s": 2.721,
+          "total_s": 5.953,
+          "wall_time_s": 5.967
+        },
+        {
+          "session_id": 5,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.3,
+          "gen_tps": 18.92,
+          "ttft_s": 2.707,
+          "total_s": 5.952,
+          "wall_time_s": 5.961
+        },
+        {
+          "session_id": 6,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.09,
+          "gen_tps": 18.23,
+          "ttft_s": 2.713,
+          "total_s": 5.951,
+          "wall_time_s": 5.966
+        },
+        {
+          "session_id": 7,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.5,
+          "gen_tps": 19.66,
+          "ttft_s": 2.7,
+          "total_s": 5.95,
+          "wall_time_s": 5.971
+        },
+        {
+          "session_id": 8,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.57,
+          "gen_tps": 19.92,
+          "ttft_s": 2.699,
+          "total_s": 5.95,
+          "wall_time_s": 5.957
+        },
+        {
+          "session_id": 9,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.62,
+          "gen_tps": 16.8,
+          "ttft_s": 2.729,
+          "total_s": 5.948,
+          "wall_time_s": 5.967
+        },
+        {
+          "session_id": 10,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.44,
+          "gen_tps": 19.41,
+          "ttft_s": 2.698,
+          "total_s": 5.946,
+          "wall_time_s": 5.965
+        },
+        {
+          "session_id": 11,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.02,
+          "gen_tps": 18.01,
+          "ttft_s": 2.71,
+          "total_s": 5.946,
+          "wall_time_s": 5.954
+        },
+        {
+          "session_id": 12,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.82,
+          "gen_tps": 17.38,
+          "ttft_s": 2.717,
+          "total_s": 5.946,
+          "wall_time_s": 5.962
+        },
+        {
+          "session_id": 13,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 146.16,
+          "gen_tps": 18.45,
+          "ttft_s": 2.702,
+          "total_s": 5.943,
+          "wall_time_s": 5.955
+        },
+        {
+          "session_id": 14,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.88,
+          "gen_tps": 17.59,
+          "ttft_s": 2.713,
+          "total_s": 5.943,
+          "wall_time_s": 5.957
+        },
+        {
+          "session_id": 15,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.75,
+          "gen_tps": 17.19,
+          "ttft_s": 2.713,
+          "total_s": 5.94,
+          "wall_time_s": 5.963
+        },
+        {
+          "session_id": 16,
+          "prompt_eval_count": 377,
+          "eval_count": 50,
+          "prefill_tps": 145.68,
+          "gen_tps": 16.99,
+          "ttft_s": 2.715,
+          "total_s": 5.938,
+          "wall_time_s": 5.947
+        }
+      ],
+      "num_valid": 16,
+      "num_errors": 0,
+      "total_throughput_gen": 284.26,
+      "total_throughput_prefill": 4131.64,
+      "avg_gen_per_session": 17.77,
+      "max_wall_time": 5.971,
+      "vram_total_mib": 176248,
+      "vram_per_gpu": {
+        "0": 43557,
+        "1": 44073,
+        "2": 44513,
+        "3": 44105,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    }
+  ]
+}

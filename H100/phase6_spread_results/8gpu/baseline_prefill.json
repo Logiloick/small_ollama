@@ -1,0 +1,268 @@
+[
+  {
+    "prompt_eval_count": 106,
+    "eval_count": 50,
+    "prefill_tps": 1029.34,
+    "gen_tps": 91.48,
+    "ttft_s": 0.18,
+    "total_s": 0.77,
+    "target_input_tokens": 100,
+    "all_runs": [
+      {
+        "prompt_eval_count": 106,
+        "eval_count": 50,
+        "prefill_tps": 1013.06,
+        "gen_tps": 91.54,
+        "ttft_s": 0.18,
+        "total_s": 0.771,
+        "load_duration_s": 0.076
+      },
+      {
+        "prompt_eval_count": 106,
+        "eval_count": 50,
+        "prefill_tps": 1030.14,
+        "gen_tps": 91.48,
+        "ttft_s": 0.181,
+        "total_s": 0.771,
+        "load_duration_s": 0.078
+      },
+      {
+        "prompt_eval_count": 106,
+        "eval_count": 50,
+        "prefill_tps": 1029.34,
+        "gen_tps": 91.47,
+        "ttft_s": 0.176,
+        "total_s": 0.766,
+        "load_duration_s": 0.073
+      }
+    ]
+  },
+  {
+    "prompt_eval_count": 377,
+    "eval_count": 50,
+    "prefill_tps": 1510.35,
+    "gen_tps": 91.7,
+    "ttft_s": 0.33,
+    "total_s": 0.91,
+    "target_input_tokens": 500,
+    "all_runs": [
+      {
+        "prompt_eval_count": 377,
+        "eval_count": 50,
+        "prefill_tps": 1501.85,
+        "gen_tps": 91.73,
+        "ttft_s": 0.328,
+        "total_s": 0.911,
+        "load_duration_s": 0.077
+      },
+      {
+        "prompt_eval_count": 377,
+        "eval_count": 50,
+        "prefill_tps": 1510.9,
+        "gen_tps": 91.55,
+        "ttft_s": 0.323,
+        "total_s": 0.907,
+        "load_duration_s": 0.073
+      },
+      {
+        "prompt_eval_count": 377,
+        "eval_count": 50,
+        "prefill_tps": 1510.35,
+        "gen_tps": 91.7,
+        "ttft_s": 0.325,
+        "total_s": 0.909,
+        "load_duration_s": 0.076
+      }
+    ]
+  },
+  {
+    "prompt_eval_count": 720,
+    "eval_count": 50,
+    "prefill_tps": 1552.41,
+    "gen_tps": 91.62,
+    "ttft_s": 0.54,
+    "total_s": 1.12,
+    "target_input_tokens": 1000,
+    "all_runs": [
+      {
+        "prompt_eval_count": 720,
+        "eval_count": 50,
+        "prefill_tps": 1552.41,
+        "gen_tps": 91.62,
+        "ttft_s": 0.537,
+        "total_s": 1.122,
+        "load_duration_s": 0.073
+      },
+      {
+        "prompt_eval_count": 720,
+        "eval_count": 50,
+        "prefill_tps": 1551.15,
+        "gen_tps": 91.39,
+        "ttft_s": 0.539,
+        "total_s": 1.126,
+        "load_duration_s": 0.075
+      },
+      {
+        "prompt_eval_count": 720,
+        "eval_count": 50,
+        "prefill_tps": 1554.05,
+        "gen_tps": 91.64,
+        "ttft_s": 0.537,
+        "total_s": 1.122,
+        "load_duration_s": 0.074
+      }
+    ]
+  },
+  {
+    "prompt_eval_count": 1406,
+    "eval_count": 50,
+    "prefill_tps": 1602.34,
+    "gen_tps": 91.66,
+    "ttft_s": 0.95,
+    "total_s": 1.54,
+    "target_input_tokens": 2000,
+    "all_runs": [
+      {
+        "prompt_eval_count": 1406,
+        "eval_count": 50,
+        "prefill_tps": 1602.0,
+        "gen_tps": 91.53,
+        "ttft_s": 0.953,
+        "total_s": 1.542,
+        "load_duration_s": 0.075
+      },
+      {
+        "prompt_eval_count": 1406,
+        "eval_count": 50,
+        "prefill_tps": 1602.34,
+        "gen_tps": 91.71,
+        "ttft_s": 0.953,
+        "total_s": 1.543,
+        "load_duration_s": 0.076
+      },
+      {
+        "prompt_eval_count": 1406,
+        "eval_count": 50,
+        "prefill_tps": 1602.88,
+        "gen_tps": 91.66,
+        "ttft_s": 0.952,
+        "total_s": 1.541,
+        "load_duration_s": 0.075
+      }
+    ]
+  },
+  {
+    "prompt_eval_count": 2773,
+    "eval_count": 50,
+    "prefill_tps": 1605.72,
+    "gen_tps": 91.32,
+    "ttft_s": 1.8,
+    "total_s": 2.4,
+    "target_input_tokens": 4000,
+    "all_runs": [
+      {
+        "prompt_eval_count": 2773,
+        "eval_count": 50,
+        "prefill_tps": 1605.69,
+        "gen_tps": 91.26,
+        "ttft_s": 1.804,
+        "total_s": 2.403,
+        "load_duration_s": 0.077
+      },
+      {
+        "prompt_eval_count": 2773,
+        "eval_count": 50,
+        "prefill_tps": 1605.81,
+        "gen_tps": 91.46,
+        "ttft_s": 1.798,
+        "total_s": 2.395,
+        "load_duration_s": 0.071
+      },
+      {
+        "prompt_eval_count": 2773,
+        "eval_count": 50,
+        "prefill_tps": 1605.72,
+        "gen_tps": 91.32,
+        "ttft_s": 1.803,
+        "total_s": 2.403,
+        "load_duration_s": 0.076
+      }
+    ]
+  },
+  {
+    "prompt_eval_count": 5508,
+    "eval_count": 50,
+    "prefill_tps": 1602.89,
+    "gen_tps": 91.28,
+    "ttft_s": 3.52,
+    "total_s": 4.13,
+    "target_input_tokens": 8000,
+    "all_runs": [
+      {
+        "prompt_eval_count": 5508,
+        "eval_count": 50,
+        "prefill_tps": 1601.47,
+        "gen_tps": 91.28,
+        "ttft_s": 3.517,
+        "total_s": 4.131,
+        "load_duration_s": 0.078
+      },
+      {
+        "prompt_eval_count": 5508,
+        "eval_count": 50,
+        "prefill_tps": 1603.03,
+        "gen_tps": 91.41,
+        "ttft_s": 3.514,
+        "total_s": 4.129,
+        "load_duration_s": 0.078
+      },
+      {
+        "prompt_eval_count": 5508,
+        "eval_count": 50,
+        "prefill_tps": 1602.89,
+        "gen_tps": 91.24,
+        "ttft_s": 3.516,
+        "total_s": 4.131,
+        "load_duration_s": 0.08
+      }
+    ]
+  },
+  {
+    "prompt_eval_count": 10986,
+    "eval_count": 50,
+    "prefill_tps": 1573.15,
+    "gen_tps": 90.55,
+    "ttft_s": 7.06,
+    "total_s": 7.71,
+    "target_input_tokens": 16000,
+    "all_runs": [
+      {
+        "prompt_eval_count": 10986,
+        "eval_count": 50,
+        "prefill_tps": 1573.15,
+        "gen_tps": 90.55,
+        "ttft_s": 7.058,
+        "total_s": 7.707,
+        "load_duration_s": 0.075
+      },
+      {
+        "prompt_eval_count": 10986,
+        "eval_count": 50,
+        "prefill_tps": 1573.15,
+        "gen_tps": 90.36,
+        "ttft_s": 7.059,
+        "total_s": 7.71,
+        "load_duration_s": 0.075
+      },
+      {
+        "prompt_eval_count": 10986,
+        "eval_count": 50,
+        "prefill_tps": 1572.63,
+        "gen_tps": 90.57,
+        "ttft_s": 7.065,
+        "total_s": 7.716,
+        "load_duration_s": 0.08
+      }
+    ]
+  }
+]
